@@ -37,6 +37,7 @@ import java.time.YearMonth;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
+import java.time.temporal.WeekFields;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
@@ -1223,6 +1224,7 @@ public class OrderController {
         }
 
         List<LocalDate> weekStarts = new ArrayList<>();
+        List<String> weekLabels = new ArrayList<>();
         List<Integer> weeklyBega = new ArrayList<>();
         List<Integer> weeklyWojcik = new ArrayList<>();
         List<Integer> weeklyCountry = new ArrayList<>();
@@ -1231,6 +1233,10 @@ public class OrderController {
         while (!weekStartDate.isAfter(dateTo)) {
             int[] totals = weeklyTotals.getOrDefault(weekStartDate, new int[4]);
             weekStarts.add(weekStartDate);
+                WeekFields sundayWeeks = WeekFields.SUNDAY_START;
+                weekLabels.add(String.format("%d-W%02d",
+                    weekStartDate.get(sundayWeeks.weekBasedYear()),
+                    weekStartDate.get(sundayWeeks.weekOfWeekBasedYear())));
             weeklyBega.add(totals[0]);
             weeklyWojcik.add(totals[1]);
             weeklyCountry.add(totals[2]);
@@ -1245,6 +1251,7 @@ public class OrderController {
         model.addAttribute("fleetCounts", fleetCounts);
         model.addAttribute("soldCounts", soldCounts);
         model.addAttribute("weekStarts", weekStarts);
+        model.addAttribute("weekLabels", weekLabels);
         model.addAttribute("weeklyBega", weeklyBega);
         model.addAttribute("weeklyWojcik", weeklyWojcik);
         model.addAttribute("weeklyCountry", weeklyCountry);

@@ -187,6 +187,18 @@ a:hover {
   border-color: var(--brand-green);
 }
 
+.chart-range .btn-outline-primary.range-selected:not(:disabled):not(.disabled),
+.chart-range .btn-outline-primary.range-selected:not(:disabled):not(.disabled):hover,
+.chart-range .btn-outline-primary.range-selected:not(:disabled):not(.disabled):focus {
+  color: #ffffff;
+  background-color: #007bff;
+  border-color: #007bff;
+}
+
+.chart-range .btn-outline-primary.range-selected:not(:disabled):not(.disabled):focus {
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
 .form-control,
 .custom-select {
   color: var(--text);

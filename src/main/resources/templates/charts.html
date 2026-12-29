@@ -7,13 +7,13 @@
     <form class="chart-range form-section mb-4" method="get" th:action="@{/raporty/wykresy}">
         <div class="btn-group mb-3" role="group" aria-label="Zakres raportu">
             <button type="submit" name="months" value="3" class="btn btn-outline-primary"
-                    th:classappend="${selectedMonths == 3} ? ' active' : ''">3 mies.</button>
+                    th:classappend="${selectedMonths == 3} ? ' active range-selected' : ''">3 mies.</button>
             <button type="submit" name="months" value="6" class="btn btn-outline-primary"
-                    th:classappend="${selectedMonths == 6} ? ' active' : ''">6 mies.</button>
+                    th:classappend="${selectedMonths == 6} ? ' active range-selected' : ''">6 mies.</button>
             <button type="submit" name="months" value="12" class="btn btn-outline-primary"
-                    th:classappend="${selectedMonths == 12} ? ' active' : ''">12 mies.</button>
+                    th:classappend="${selectedMonths == 12} ? ' active range-selected' : ''">12 mies.</button>
             <button type="submit" name="months" value="24" class="btn btn-outline-primary"
-                    th:classappend="${selectedMonths == 24} ? ' active' : ''">24 mies.</button>
+                    th:classappend="${selectedMonths == 24} ? ' active range-selected' : ''">24 mies.</button>
         </div>
         <div class="form-row align-items-end">
             <div class="form-group col-auto mb-0">
@@ -60,7 +60,7 @@ RAPORT TYGODNIOWY ZE SPRZEDAŻY  -->
             <!--    <caption>Sprzedaż tygodniowa</caption> -->
             <thead>
             <tr>
-                <th>Tydzień od</th>
+                <th>Tydzień</th>
                 <th>Bega</th>
                 <th>Wójcik</th>
                 <!--<th>Mondi Exp.</th>
@@ -71,7 +71,7 @@ RAPORT TYGODNIOWY ZE SPRZEDAŻY  -->
             </thead>
             <tbody>
             <tr th:each="i : ${#numbers.sequence(0, weekStarts.size() - 1)}">
-                <td><span th:text="${#temporals.format(weekStarts.get(i), 'dd.MM.yyyy')}"></span></td>
+                <td><span th:text="${weekLabels.get(i)}"></span></td>
                 <td><span th:text="${weeklyBega.get(i)}"></span></td>
                 <td><span th:text="${weeklyWojcik.get(i)}"></span></td>
                 <!--<td><span th:text="${weeklyMondiExport.get(i)}"></span></td>
