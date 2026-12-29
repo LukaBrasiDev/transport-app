@@ -12,7 +12,6 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.util.ResourceUtils;
 import pl.lukabrasi.transportapp.auth.repositories.UserRepository;
 import pl.lukabrasi.transportapp.dto.DatabaseChangeEvent;
 import pl.lukabrasi.transportapp.dto.ReportMonthPerson;
@@ -1023,10 +1022,7 @@ public class OrderService {
         //new ClassPathResource(filename).getInputStream();
         // JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
 
-        InputStream employeeReportStream
-                = getClass().getResourceAsStream("/reports/raportmiesieczny.jrxml");
-        JasperReport jasperReport
-                = JasperCompileManager.compileReport(employeeReportStream);
+        JasperReport jasperReport = compileReportResource("/reports/raportmiesieczny.jrxml");
         //JRSaver.saveObject(jasperReport, "raportmiesieczny.jasper");
 
 
@@ -1069,10 +1065,7 @@ public class OrderService {
         return "order";*/
 
 
-        //Load file an compiles it
-        File file = ResourceUtils.getFile("classpath:reports\\raportoferty.jrxml");
-        //new ClassPathResource(filename).getInputStream();
-        JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
+        JasperReport jasperReport = compileReportResource("/reports/raportoferty.jrxml");
 
       //  InputStream employeeReportStream
            //     = getClass().getResourceAsStream("/reports/raportoferty.jrxml");
@@ -1111,6 +1104,19 @@ exporter.exportReport();*/
 
         return jasperPrint;
 
+    }
+
+    private JasperReport compileReportResource(String resourcePath) throws FileNotFoundException, JRException {
+        InputStream reportStream = getClass().getResourceAsStream(resourcePath);
+        if (reportStream == null) {
+            throw new FileNotFoundException("Jasper report resource not found: " + resourcePath);
+        }
+
+        try (InputStream stream = reportStream) {
+            return JasperCompileManager.compileReport(stream);
+        } catch (java.io.IOException exception) {
+            throw new JRException("Unable to read Jasper report resource: " + resourcePath, exception);
+        }
     }
 
 
