@@ -202,6 +202,22 @@ a:hover {
   box-shadow: 0 0 0 0.2rem rgba(8, 118, 61, 0.18);
 }
 
+.dataTables_wrapper .dataTables_filter input,
+.dataTables_wrapper .dataTables_length select {
+  color: var(--text);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.dataTables_wrapper .dataTables_filter input:focus,
+.dataTables_wrapper .dataTables_length select:focus {
+  color: var(--text);
+  background-color: var(--surface);
+  border-color: var(--brand-green);
+  box-shadow: 0 0 0 0.2rem rgba(8, 118, 61, 0.18);
+  outline: 0;
+}
+
 .text-muted {
   color: var(--muted) !important;
 }
