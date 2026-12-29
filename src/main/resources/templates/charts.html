@@ -11,7 +11,7 @@
         <thead>
         <tr>
             <th>Data</th>
-            <th>MTW</th>
+            <th>Agrotruck</th>
             <th>Sprzedane</th>
         </tr>
         </thead>
@@ -177,6 +177,10 @@ RAPORT TYGODNIOWY ZE SPRZEDAŻY  -->
 <br><br>
 <script>
     $(document).ready(function () {
+        Highcharts.setOptions({
+            colors: ["#08763d", "#e2a51b"],
+            chart: { backgroundColor: "transparent" }
+        });
         $('table.highchart').highchartTable();
     });
 

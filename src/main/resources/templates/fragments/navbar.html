@@ -11,9 +11,6 @@
             aria-controls="collapsibleNavbar" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
     </button>
-    <button class="btn btn-sm theme-toggle navbar-theme-toggle" type="button" data-theme-toggle
-            aria-label="Zmień motyw" aria-pressed="false">Tryb jasny</button>
-
     <!-- Navbar links -->
     <div class="collapse navbar-collapse" id="collapsibleNavbar">
         <ul class="navbar-nav">
@@ -65,6 +62,10 @@
                 <form th:action="@{/logout}" method="post">
                     <button class="nav-link btn btn-link" type="submit">WYLOGUJ</button>
                 </form>
+            </li>
+            <li class="nav-item">
+                <button class="btn btn-sm theme-toggle navbar-theme-toggle" type="button" data-theme-toggle
+                        aria-label="Zmień motyw" aria-pressed="false">Tryb jasny</button>
             </li>
 
         </ul>
