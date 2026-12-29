@@ -20,7 +20,9 @@
     </div>
 </div>
 <!--poczatek tabeli tura-->
-<table th:replace="fragments/tables/table_orders :: tableorders"></table>
+<div class="table-responsive">
+    <table th:replace="fragments/tables/table_orders :: tableorders"></table>
+</div>
 <!-- koniec tabelki -->
 <nav th:replace="fragments/offers :: oferta"></nav>
 <div th:replace="fragments/selection :: selection"></div>
