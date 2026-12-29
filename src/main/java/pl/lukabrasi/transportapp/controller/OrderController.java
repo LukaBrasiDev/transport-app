@@ -33,12 +33,17 @@ import java.net.UnknownHostException;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.YearMonth;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 
@@ -1158,91 +1163,92 @@ public class OrderController {
     }
 
     @GetMapping("/raporty/wykresy")
-    public String getCharts(Model model) {
+    public String getCharts(@RequestParam(required = false) Integer months,
+                            @RequestParam(required = false) String fromMonth,
+                            @RequestParam(required = false) String toMonth,
+                            Model model) {
         if (!userSession.isLogin()) {
             return "redirect:/";
         }
-        Date dt = new Date();
 
-        List<List<Integer>> soldList = new LinkedList<>();
-        for (int i = 0; i > -24; i--) {
-            soldList.add(orderService.soldByMtwInCurrentMonth(LocalDate.from(dt.toInstant().atZone(ZoneId.of("UTC"))).plusMonths(i)));
-        }
-        List<Object> lst = soldList.stream()
-                .flatMap(x -> x.stream())
-                .collect(Collectors.toList());
+        YearMonth currentMonth = YearMonth.from(LocalDate.now(ZoneId.of("Europe/Warsaw")));
+        YearMonth endMonth = toMonth == null || toMonth.trim().isEmpty()
+                ? currentMonth : YearMonth.parse(toMonth);
+        YearMonth startMonth;
+        Integer selectedMonths = months;
 
-        List<LocalDate> datyRok = new LinkedList<>();
-        for (int i = 0; i > -24; i--) {
-            datyRok.add(LocalDate.from(dt.toInstant().atZone(ZoneId.of("UTC"))).plusMonths(i));
-        }
-        model.addAttribute("sold", lst);
-        model.addAttribute("dt", datyRok);
-
-        Calendar cal = Calendar.getInstance();
-        List<Integer> datyWeek = new LinkedList<>();
-        for (int i = 0; i > -24; i--) {
-           int week = cal.get(Calendar.WEEK_OF_YEAR)+i;
-            if (week > 0){
-                datyWeek.add(week);
+        if (months != null) {
+            int boundedMonths = Math.max(1, Math.min(months, 60));
+            selectedMonths = boundedMonths;
+            endMonth = currentMonth;
+            startMonth = endMonth.minusMonths(boundedMonths - 1L);
+        } else {
+            startMonth = fromMonth == null || fromMonth.trim().isEmpty()
+                    ? endMonth.minusMonths(11) : YearMonth.parse(fromMonth);
+            if (startMonth.isAfter(endMonth)) {
+                YearMonth swap = startMonth;
+                startMonth = endMonth;
+                endMonth = swap;
             }
-            if (week==0){
-                datyWeek.add(53);
+            if (ChronoUnit.MONTHS.between(startMonth, endMonth) >= 60) {
+                startMonth = endMonth.minusMonths(59);
             }
-            if (week<0){
-                datyWeek.add(53+week);
+            if ((fromMonth == null || fromMonth.trim().isEmpty())
+                    && (toMonth == null || toMonth.trim().isEmpty())) {
+                selectedMonths = 12;
             }
-
         }
-        model.addAttribute("dtW", datyWeek);
 
-        // tygodnie sprzedazy Bega wstecz
-        List<Integer> soldBegaWeeklyList = new LinkedList<>();
-        for (int i=0; i>-12;i--){
-            soldBegaWeeklyList.add(
-                    orderService.getBegaWeekly(LocalDate.from(dt.toInstant().atZone(ZoneId.of("UTC"))).plusWeeks(i)));
+        List<LocalDate> chartMonths = new ArrayList<>();
+        List<Integer> fleetCounts = new ArrayList<>();
+        List<Integer> soldCounts = new ArrayList<>();
+        for (YearMonth month = startMonth; !month.isAfter(endMonth); month = month.plusMonths(1)) {
+            List<Integer> counts = orderService.soldByMtwInCurrentMonth(month.atDay(1));
+            chartMonths.add(month.atDay(1));
+            soldCounts.add(counts.get(0));
+            fleetCounts.add(counts.get(1));
         }
-        model.addAttribute("weeklyBega",soldBegaWeeklyList);
 
-        // tygodnie sprzedazy Wojcik wstecz
-        List<Integer> soldWojcikWeeklyList = new LinkedList<>();
-        for (int i=0; i>-12;i--){
-            soldWojcikWeeklyList.add(
-                   orderService.getWojcikWeekly(LocalDate.from(dt.toInstant().atZone(ZoneId.of("UTC"))).plusWeeks(i)));
+        LocalDate dateFrom = startMonth.atDay(1);
+        LocalDate dateTo = endMonth.atEndOfMonth();
+        Map<LocalDate, int[]> weeklyTotals = new HashMap<>();
+        for (Object[] row : orderService.getWeeklySalesInRange(dateFrom, dateTo)) {
+            LocalDate weekStartDate = LocalDate.parse((String) row[0]);
+            weeklyTotals.put(weekStartDate, new int[]{
+                    ((Number) row[1]).intValue(),
+                    ((Number) row[2]).intValue(),
+                    ((Number) row[3]).intValue(),
+                    ((Number) row[4]).intValue()
+            });
         }
-       model.addAttribute("weeklyWojcik",soldWojcikWeeklyList);
 
-        // tygodnie sprzedazy Mondi Eksporty wstecz
-        List<Integer> soldMondiExportWeeklyList = new LinkedList<>();
-        for (int i=0; i>-12;i--){
-            soldMondiExportWeeklyList.add(
-                    orderService.getMondiExportWeekly(LocalDate.from(dt.toInstant().atZone(ZoneId.of("UTC"))).plusWeeks(i)));
+        List<LocalDate> weekStarts = new ArrayList<>();
+        List<Integer> weeklyBega = new ArrayList<>();
+        List<Integer> weeklyWojcik = new ArrayList<>();
+        List<Integer> weeklyCountry = new ArrayList<>();
+        List<Integer> weeklyOther = new ArrayList<>();
+        LocalDate weekStartDate = dateFrom.minusDays(dateFrom.getDayOfWeek().getValue() % 7);
+        while (!weekStartDate.isAfter(dateTo)) {
+            int[] totals = weeklyTotals.getOrDefault(weekStartDate, new int[4]);
+            weekStarts.add(weekStartDate);
+            weeklyBega.add(totals[0]);
+            weeklyWojcik.add(totals[1]);
+            weeklyCountry.add(totals[2]);
+            weeklyOther.add(totals[3]);
+            weekStartDate = weekStartDate.plusWeeks(1);
         }
-        model.addAttribute("weeklyMondiExport",soldMondiExportWeeklyList);
 
-        // tygodnie sprzedazy Mondi Importy wstecz
-        List<Integer> soldMondiImportWeeklyList = new LinkedList<>();
-        for (int i=0; i>-12;i--){
-            soldMondiImportWeeklyList.add(
-                    orderService.getMondiImportWeekly(LocalDate.from(dt.toInstant().atZone(ZoneId.of("UTC"))).plusWeeks(i)));
-        }
-        model.addAttribute("weeklyMondiImport",soldMondiImportWeeklyList);
-
-        // tygodnie sprzedazy Kraj wstecz
-        List<Integer> soldCountryWeeklyList = new LinkedList<>();
-        for (int i=0; i>-12;i--){
-            soldCountryWeeklyList.add(
-                    orderService.getCountryWeekly(LocalDate.from(dt.toInstant().atZone(ZoneId.of("UTC"))).plusWeeks(i)));
-        }
-        model.addAttribute("weeklyCountry",soldCountryWeeklyList);
-
-        // tygodnie sprzedazy Inne wstecz
-        List<Integer> soldOtherWeeklyList = new LinkedList<>();
-        for (int i=0; i>-12;i--){
-            soldOtherWeeklyList.add(
-                    orderService.getOtherWeekly(LocalDate.from(dt.toInstant().atZone(ZoneId.of("UTC"))).plusWeeks(i)));
-        }
-        model.addAttribute("weeklyOther",soldOtherWeeklyList);
+        model.addAttribute("fromMonth", startMonth.toString());
+        model.addAttribute("toMonth", endMonth.toString());
+        model.addAttribute("selectedMonths", selectedMonths);
+        model.addAttribute("chartMonths", chartMonths);
+        model.addAttribute("fleetCounts", fleetCounts);
+        model.addAttribute("soldCounts", soldCounts);
+        model.addAttribute("weekStarts", weekStarts);
+        model.addAttribute("weeklyBega", weeklyBega);
+        model.addAttribute("weeklyWojcik", weeklyWojcik);
+        model.addAttribute("weeklyCountry", weeklyCountry);
+        model.addAttribute("weeklyOther", weeklyOther);
         model.addAttribute("users", orderService.getUsers());
         model.addAttribute("logged", userSession.getUserEntity());
 

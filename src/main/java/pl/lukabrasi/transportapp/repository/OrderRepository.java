@@ -415,6 +415,16 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
     @Query(value = "SELECT count(o.id) as Inne from orders o INNER JOIN factory f ON o.fk_factory = f.id where YEARWEEK(o.date_load)=YEARWEEK(?1) and o.fk_user >1 and f.factory_group = 'K'", nativeQuery = true)
     Integer soldCountryGroupWeekly(LocalDate date1);
 
+    @Query(value = "SELECT DATE_FORMAT(DATE_SUB(MIN(o.date_load), INTERVAL DAYOFWEEK(MIN(o.date_load)) - 1 DAY), '%Y-%m-%d') as week_start, " +
+            "SUM(CASE WHEN f.factory_group = 'B' THEN 1 ELSE 0 END) as bega, " +
+            "SUM(CASE WHEN f.factory_group = 'W' THEN 1 ELSE 0 END) as wojcik, " +
+            "SUM(CASE WHEN f.factory_group = 'K' THEN 1 ELSE 0 END) as country, " +
+            "SUM(CASE WHEN f.factory_group = 'I' THEN 1 ELSE 0 END) as other_group " +
+            "FROM orders o LEFT JOIN factory f ON o.fk_factory = f.id " +
+            "WHERE o.date_load >= ?1 AND o.date_load <= ?2 AND o.fk_user > 1 " +
+            "GROUP BY YEARWEEK(o.date_load) ORDER BY YEARWEEK(o.date_load)", nativeQuery = true)
+    List<Object[]> weeklySalesInRange(LocalDate dateFrom, LocalDate dateTo);
+
     //updated
     @Query(value = "SELECT o.* FROM orders o INNER JOIN freighter f ON o.fk_freighter = f.id " +
             "where o.is_import IS null and (UPPER(f.freighter_name) = 'MTW' OR UPPER(f.freighter_name) LIKE 'AGROTRUCK%') " +

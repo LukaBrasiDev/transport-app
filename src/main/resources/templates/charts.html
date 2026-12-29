@@ -4,9 +4,35 @@
 <body class="calc">
 <nav th:replace="fragments/navbar :: navbar"></nav>
 <div class="container">
-    <div><br><br></div>
+    <form class="chart-range form-section mb-4" method="get" th:action="@{/raporty/wykresy}">
+        <div class="btn-group mb-3" role="group" aria-label="Zakres raportu">
+            <button type="submit" name="months" value="3" class="btn btn-outline-primary"
+                    th:classappend="${selectedMonths == 3} ? ' active' : ''">3 mies.</button>
+            <button type="submit" name="months" value="6" class="btn btn-outline-primary"
+                    th:classappend="${selectedMonths == 6} ? ' active' : ''">6 mies.</button>
+            <button type="submit" name="months" value="12" class="btn btn-outline-primary"
+                    th:classappend="${selectedMonths == 12} ? ' active' : ''">12 mies.</button>
+            <button type="submit" name="months" value="24" class="btn btn-outline-primary"
+                    th:classappend="${selectedMonths == 24} ? ' active' : ''">24 mies.</button>
+        </div>
+        <div class="form-row align-items-end">
+            <div class="form-group col-auto mb-0">
+                <label for="fromMonth">Od</label>
+                <input id="fromMonth" class="form-control" type="month" name="fromMonth" th:value="${fromMonth}" required>
+            </div>
+            <div class="form-group col-auto mb-0">
+                <label for="toMonth">Do</label>
+                <input id="toMonth" class="form-control" type="month" name="toMonth" th:value="${toMonth}" required>
+            </div>
+            <div class="form-group col-auto mb-0">
+                <button type="submit" class="btn btn-primary">Zastosuj zakres</button>
+                <a class="btn btn-outline-secondary" th:href="@{/raporty/wykresy}">Reset</a>
+            </div>
+        </div>
+    </form>
      <div class="row justify-content-md-center"><h4>Ilość wszystkich tur w miesiącu</h4><br></div>
-    <table class="highchart" data-graph-container-before="1" data-graph-type="column" style="display: none">
+        <table class="highchart" data-graph-container-before="1" data-graph-type="column"
+            data-graph-color-1="#08763d" data-graph-color-2="#e2a51b" style="display: none">
        <!-- <caption>Ilość wszystkich tur w miesiącu</caption>-->
         <thead>
         <tr>
@@ -16,125 +42,10 @@
         </tr>
         </thead>
         <tbody>
-        <tr>
-            <td><span th:text="${#dates.format(#dates.createNow(), 'MMM yyyy')}"></span></td>
-            <td><span th:text="${sold.get(1)}"></span></td>
-            <td><span th:text="${sold.get(0)}"></span></td>
-        </tr>
-        <tr>
-            <td><span th:text="${#temporals.format(dt.get(1), 'MMM yyyy')}"></span></td>
-            <td><span th:text="${sold.get(3)}"></span></td>
-            <td><span th:text="${sold.get(2)}"></span></td>
-        </tr>
-        <tr th:if="${sold.get(4)>0}">
-            <td><span th:text="${#temporals.format(dt.get(2), 'MMM yyyy')}"></span></td>
-            <td><span th:text="${sold.get(5)}"></span></td>
-            <td><span th:text="${sold.get(4)}"></span></td>
-        </tr>
-        <tr th:if="${sold.get(6)>0}">
-            <td><span th:text="${#temporals.format(dt.get(3), 'MMM yyyy')}"></span></td>
-            <td><span th:text="${sold.get(7)}"></span></td>
-            <td><span th:text="${sold.get(6)}"></span></td>
-        </tr>
-        <tr th:if="${sold.get(8)>0}">
-            <td><span th:text="${#temporals.format(dt.get(4), 'MMM yyyy')}"></span></td>
-            <td><span th:text="${sold.get(9)}"></span></td>
-            <td><span th:text="${sold.get(8)}"></span></td>
-        </tr>
-        <tr th:if="${sold.get(10)>0}">
-            <td><span th:text="${#temporals.format(dt.get(5), 'MMM yyyy')}"></span></td>
-            <td><span th:text="${sold.get(11)}"></span></td>
-            <td><span th:text="${sold.get(10)}"></span></td>
-        </tr>
-        <tr th:if="${sold.get(12)>0}">
-            <td><span th:text="${#temporals.format(dt.get(6), 'MMM yyyy')}"></span></td>
-            <td><span th:text="${sold.get(13)}"></span></td>
-            <td><span th:text="${sold.get(12)}"></span></td>
-        </tr>
-        <tr th:if="${sold.get(14)>0}">
-            <td><span th:text="${#temporals.format(dt.get(7), 'MMM yyyy')}"></span></td>
-            <td><span th:text="${sold.get(15)}"></span></td>
-            <td><span th:text="${sold.get(14)}"></span></td>
-        </tr>
-        <tr th:if="${sold.get(16)>0}">
-            <td><span th:text="${#temporals.format(dt.get(8), 'MMM yyyy')}"></span></td>
-            <td><span th:text="${sold.get(17)}"></span></td>
-            <td><span th:text="${sold.get(16)}"></span></td>
-        </tr>
-        <tr th:if="${sold.get(18)>0}">
-            <td><span th:text="${#temporals.format(dt.get(9), 'MMM yyyy')}"></span></td>
-            <td><span th:text="${sold.get(19)}"></span></td>
-            <td><span th:text="${sold.get(18)}"></span></td>
-        </tr>
-        <tr th:if="${sold.get(20)>0}">
-            <td><span th:text="${#temporals.format(dt.get(10), 'MMM yyyy')}"></span></td>
-            <td><span th:text="${sold.get(21)}"></span></td>
-            <td><span th:text="${sold.get(20)}"></span></td>
-        </tr>
-        <tr th:if="${sold.get(22)>0}">
-            <td><span th:text="${#temporals.format(dt.get(11), 'MMM yyyy')}"></span></td>
-            <td><span th:text="${sold.get(23)}"></span></td>
-            <td><span th:text="${sold.get(22)}"></span></td>
-        </tr>
-        <tr th:if="${sold.get(22)>0}">
-            <td><span th:text="${#temporals.format(dt.get(12), 'MMM yyyy')}"></span></td>
-            <td><span th:text="${sold.get(25)}"></span></td>
-            <td><span th:text="${sold.get(24)}"></span></td>
-        </tr>
-        <tr th:if="${sold.get(22)>0}">
-            <td><span th:text="${#temporals.format(dt.get(13), 'MMM yyyy')}"></span></td>
-            <td><span th:text="${sold.get(27)}"></span></td>
-            <td><span th:text="${sold.get(26)}"></span></td>
-        </tr>
-        <tr th:if="${sold.get(22)>0}">
-            <td><span th:text="${#temporals.format(dt.get(14), 'MMM yyyy')}"></span></td>
-            <td><span th:text="${sold.get(29)}"></span></td>
-            <td><span th:text="${sold.get(28)}"></span></td>
-        </tr>
-        <tr th:if="${sold.get(22)>0}">
-            <td><span th:text="${#temporals.format(dt.get(15), 'MMM yyyy')}"></span></td>
-            <td><span th:text="${sold.get(31)}"></span></td>
-            <td><span th:text="${sold.get(30)}"></span></td>
-        </tr>
-        <tr th:if="${sold.get(22)>0}">
-            <td><span th:text="${#temporals.format(dt.get(16), 'MMM yyyy')}"></span></td>
-            <td><span th:text="${sold.get(33)}"></span></td>
-            <td><span th:text="${sold.get(32)}"></span></td>
-        </tr>
-        <tr th:if="${sold.get(22)>0}">
-            <td><span th:text="${#temporals.format(dt.get(17), 'MMM yyyy')}"></span></td>
-            <td><span th:text="${sold.get(35)}"></span></td>
-            <td><span th:text="${sold.get(34)}"></span></td>
-        </tr>
-        <tr th:if="${sold.get(22)>0}">
-            <td><span th:text="${#temporals.format(dt.get(18), 'MMM yyyy')}"></span></td>
-            <td><span th:text="${sold.get(37)}"></span></td>
-            <td><span th:text="${sold.get(36)}"></span></td>
-        </tr>
-        <tr th:if="${sold.get(22)>0}">
-            <td><span th:text="${#temporals.format(dt.get(19), 'MMM yyyy')}"></span></td>
-            <td><span th:text="${sold.get(39)}"></span></td>
-            <td><span th:text="${sold.get(38)}"></span></td>
-        </tr>
-        <tr th:if="${sold.get(22)>0}">
-            <td><span th:text="${#temporals.format(dt.get(20), 'MMM yyyy')}"></span></td>
-            <td><span th:text="${sold.get(41)}"></span></td>
-            <td><span th:text="${sold.get(40)}"></span></td>
-        </tr>
-        <tr th:if="${sold.get(22)>0}">
-            <td><span th:text="${#temporals.format(dt.get(21), 'MMM yyyy')}"></span></td>
-            <td><span th:text="${sold.get(43)}"></span></td>
-            <td><span th:text="${sold.get(42)}"></span></td>
-        </tr>
-        <tr th:if="${sold.get(22)>0}">
-            <td><span th:text="${#temporals.format(dt.get(22), 'MMM yyyy')}"></span></td>
-            <td><span th:text="${sold.get(45)}"></span></td>
-            <td><span th:text="${sold.get(44)}"></span></td>
-        </tr>
-        <tr th:if="${sold.get(22)>0}">
-            <td><span th:text="${#temporals.format(dt.get(23), 'MMM yyyy')}"></span></td>
-            <td><span th:text="${sold.get(47)}"></span></td>
-            <td><span th:text="${sold.get(46)}"></span></td>
+        <tr th:each="i : ${#numbers.sequence(0, chartMonths.size() - 1)}">
+            <td th:text="${#temporals.format(chartMonths.get(i), 'MMM yyyy')}"></td>
+            <td th:text="${fleetCounts.get(i)}"></td>
+            <td th:text="${soldCounts.get(i)}"></td>
         </tr>
         </tbody>
     </table>
@@ -149,7 +60,7 @@ RAPORT TYGODNIOWY ZE SPRZEDAŻY  -->
             <!--    <caption>Sprzedaż tygodniowa</caption> -->
             <thead>
             <tr>
-                <th>Tydzień</th>
+                <th>Tydzień od</th>
                 <th>Bega</th>
                 <th>Wójcik</th>
                 <!--<th>Mondi Exp.</th>
@@ -159,8 +70,8 @@ RAPORT TYGODNIOWY ZE SPRZEDAŻY  -->
             </tr>
             </thead>
             <tbody>
-            <tr th:each="i : ${#numbers.sequence(0, 11)}">
-                <td><span th:text="${dtW.get(i)}"></span></td>
+            <tr th:each="i : ${#numbers.sequence(0, weekStarts.size() - 1)}">
+                <td><span th:text="${#temporals.format(weekStarts.get(i), 'dd.MM.yyyy')}"></span></td>
                 <td><span th:text="${weeklyBega.get(i)}"></span></td>
                 <td><span th:text="${weeklyWojcik.get(i)}"></span></td>
                 <!--<td><span th:text="${weeklyMondiExport.get(i)}"></span></td>
@@ -178,7 +89,6 @@ RAPORT TYGODNIOWY ZE SPRZEDAŻY  -->
 <script>
     $(document).ready(function () {
         Highcharts.setOptions({
-            colors: ["#08763d", "#e2a51b"],
             chart: { backgroundColor: "transparent" }
         });
         $('table.highchart').highchartTable();

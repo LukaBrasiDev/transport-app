@@ -818,6 +818,10 @@ public class OrderService {
         } else return 0;
     }
 
+    public List<Object[]> getWeeklySalesInRange(LocalDate dateFrom, LocalDate dateTo) {
+        return orderRepository.weeklySalesInRange(dateFrom, dateTo);
+    }
+
     public List<Ban> getBansSorted() {
         return banRepository.findAllByOrderByStatusDescFreighterAsc();
     }
