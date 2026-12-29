@@ -341,12 +341,14 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
     @Query(value = "SELECT count(o.id) as Sprzedane \n" +
             "FROM orders o\n" +
             "INNER JOIN freighter f ON o.fk_freighter = f.id\n" +
-            "where  year(o.date_load)=year(?1) and month(o.date_load) = month(?1) and f.freighter_name <> 'MTW' and o.fk_freighter IS NOT NULL\n" +
+            "where year(o.date_load)=year(?1) and month(o.date_load)=month(?1) and o.fk_freighter IS NOT NULL " +
+            "and UPPER(f.freighter_name) <> 'MTW' and UPPER(f.freighter_name) NOT LIKE 'AGROTRUCK%'\n" +
             "UNION ALL\n" +
             "SELECT count(o.id) as MTW\n" +
             "FROM orders o\n" +
             "INNER JOIN freighter f ON o.fk_freighter = f.id\n" +
-            "where  year(o.date_load)=year(?1) and month(o.date_load) = month(?1) and f.freighter_name = 'MTW'", nativeQuery = true)
+            "where year(o.date_load)=year(?1) and month(o.date_load)=month(?1) " +
+            "and (UPPER(f.freighter_name)='MTW' OR UPPER(f.freighter_name) LIKE 'AGROTRUCK%')", nativeQuery = true)
     List<Integer> soldByMtwCurrentMonth(LocalDate date1);
 
 

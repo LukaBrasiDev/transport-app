@@ -640,8 +640,9 @@ public class OrderService {
         }
         optionalOrder.get().setDriver(orderForm.getDriver());
         optionalOrder.get().setUser(orderForm.getUser());
-        // setowanie pustych wartości dla importu jezeli przeweznik zmieniony z MTW na innego
-        if (!orderForm.getFreighter().equals("MTW")) {
+        // Keep driver assignments for both carriers in the company fleet.
+        String normalizedFreighterName = namePrzewoznika.trim().toUpperCase(Locale.ROOT);
+        if (!normalizedFreighterName.equals("MTW") && !normalizedFreighterName.startsWith("AGROTRUCK")) {
             optionalOrder.get().setDriver(null);
         }
 
