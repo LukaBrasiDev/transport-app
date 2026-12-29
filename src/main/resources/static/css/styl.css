@@ -321,6 +321,28 @@ a:hover {
   border-color: var(--brand-green);
 }
 
+.navbar-theme-toggle {
+  min-height: 34px;
+  margin: 0;
+  line-height: 1.2;
+}
+
+@media (min-width: 768px) {
+  .navbar-theme-item {
+    display: flex;
+    align-items: center;
+    margin-left: 8px;
+    padding-left: 12px;
+    border-left: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .navbar-theme-item {
+    padding: 6px 16px;
+  }
+}
+
 .dropdown-menu {
   color: var(--text);
   background-color: var(--surface);
