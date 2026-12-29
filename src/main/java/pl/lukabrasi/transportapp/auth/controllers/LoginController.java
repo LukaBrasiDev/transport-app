@@ -3,7 +3,6 @@ package pl.lukabrasi.transportapp.auth.controllers;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import pl.lukabrasi.transportapp.auth.forms.LoginForm;
@@ -39,7 +38,7 @@ public class LoginController {
 
 
 
-    @GetMapping("/logout")
+    @PostMapping("/logout")
     public String logout() {
 
         userService.logout();

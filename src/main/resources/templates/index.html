@@ -16,7 +16,7 @@
                 <span th:case="*{info.SUCCESS}" th:text="#{Login.info.success}"
                       th:class="${'alert alert-success'}"></span>
             </th:block>
-            <form th:object="${loginForm}" action="/" method="post" class="form-signin">
+            <form th:object="${loginForm}" th:action="@{/}" method="post" class="form-signin">
                 <label class="sr-only">Imię:</label>
                 <input th:field="*{userName}" name="userName" type="text" id="inputLogin" class="form-control"
                        placeholder="Login" required>
