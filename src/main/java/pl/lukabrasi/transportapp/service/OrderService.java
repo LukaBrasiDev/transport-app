@@ -18,12 +18,10 @@ import pl.lukabrasi.transportapp.dto.ReportMonthPerson;
 import pl.lukabrasi.transportapp.form.*;
 import pl.lukabrasi.transportapp.model.*;
 import pl.lukabrasi.transportapp.repository.*;
-import java.io.File;
+import java.io.ByteArrayOutputStream;
 import java.io.FileNotFoundException;
 import java.io.InputStream;
 import java.net.UnknownHostException;
-import java.sql.Timestamp;
-import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -1013,9 +1011,7 @@ public class OrderService {
 
 
     //RAPORTY
-    public JasperPrint getMonthRaportByPerson(LocalDate loadDate, String person, String reportFormat) throws FileNotFoundException, JRException {
-        String path = "C:\\Aplikacja_MTW\\raporty\\";
-        Timestamp timestamp = new Timestamp(System.currentTimeMillis());
+    public JasperPrint getMonthRaportByPerson(LocalDate loadDate, String person) throws FileNotFoundException, JRException {
         List<ReportMonthPerson> employees = orderRepository.monthRaportByPerson(loadDate, person);
         //Load file an compiles it
         //File file = ResourceUtils.getFile("classpath:reports\\raportmiesieczny.jrxml");
@@ -1030,79 +1026,28 @@ public class OrderService {
         Map<String, Object> map = new HashMap<>();
         map.put("DATA_MIESIAC", loadDate.toString());
         map.put("SPEDYTOR", person);
-        map.put("LOGO", getClass().getResourceAsStream("/reports/logo.png"));
+        map.put("LOGO", getReportLogo());
 
         JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, map, dataSource);
-
-        if (reportFormat.equalsIgnoreCase("pdf")) {
-            JasperExportManager.exportReportToPdfFile(jasperPrint, path + "raport_miesieczny_" + person + "_" + loadDate.toString().substring(0, 7) + ".pdf");
-        }
-
 
         return jasperPrint;
 
     }
 
-    public JasperPrint getOfert() throws FileNotFoundException, JRException {
-        String path = "C:\\Aplikacja_MTW\\raporty\\";
-        Timestamp timestamp = new Timestamp(System.currentTimeMillis());
-        String s = new SimpleDateFormat("ddMMyyyy_hhmmss").format(timestamp);
-        //  List<ReportMonthPerson> employees = orderRepository.monthRaportByPerson(loadDate, person);
-
+    public byte[] getOfert() throws FileNotFoundException, JRException {
         List<Order> offers = orderRepository.findCurrentWeekNotSoldList();
-     /*   model.addAttribute("page", orderPage);
-        model.addAttribute("number", orderPage.getNumber());
-        model.addAttribute("totalPages", orderPage.getTotalPages());
-        model.addAttribute("totalElements", orderPage.getTotalElements());
-        model.addAttribute("size", orderPage.getSize());
-        model.addAttribute("orders", orderPage.getContent());
-        model.addAttribute("users", orderService.getUsers());
-        model.addAttribute("freighters", orderService.getFreighters());
-        model.addAttribute("logged", userSession.getUserEntity());
-        model.addAttribute("radioSelect", rangeForm.getRadioSelect());
-        model.addAttribute("checkSelectM", rangeForm.getCheckSelectM());
-        model.addAttribute("checkSelectK", rangeForm.getCheckSelectK());
-        return "order";*/
-
-
         JasperReport jasperReport = compileReportResource("/reports/raportoferty.jrxml");
-
-      //  InputStream employeeReportStream
-           //     = getClass().getResourceAsStream("/reports/raportoferty.jrxml");
-      //  JasperReport jasperReport
-             //   = JasperCompileManager.compileReport(employeeReportStream);
-        //JRSaver.saveObject(jasperReport, "raportmiesieczny.jasper");
-
-
         JRBeanCollectionDataSource dataSource = new JRBeanCollectionDataSource(offers);
         Map<String, Object> map = new HashMap<>();
-      //  map.put("DATA_MIESIAC", loadDate.toString());
-     //   map.put("SPEDYTOR", person);
-        map.put("LOGO", getClass().getResourceAsStream("/reports/logo.png"));
+        map.put("LOGO", getReportLogo());
 
         JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, map, dataSource);
-
-
-       // JasperExportManager.exportReportToPdfFile(jasperPrint, path + "oferty_" +  "_" + timestamp.toString().substring(0,7) + ".docx");
         Exporter exporter = new JRDocxExporter();
         exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
-        File exportReportFile = new File("C:\\Aplikacja_MTW\\report_"+s+".docx");
-        exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(exportReportFile));
-
+        ByteArrayOutputStream reportOutput = new ByteArrayOutputStream();
+        exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(reportOutput));
         exporter.exportReport();
-
-/*JasperPrint jasperPrint = JasperFillManager.fillReport("myReport.jasper", reportParameters, dataSource);
-
-Exporter exporter = new JRDocxExporter();
-exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
-
-File exportReportFile = new File("D:\\Temp\\report.docx");
-
-exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(exportReportFile));
-
-exporter.exportReport();*/
-
-        return jasperPrint;
+        return reportOutput.toByteArray();
 
     }
 
@@ -1119,5 +1064,12 @@ exporter.exportReport();*/
         }
     }
 
+    private InputStream getReportLogo() throws FileNotFoundException {
+        InputStream logoStream = getClass().getResourceAsStream("/static/images/agrotruck-logo.jpg");
+        if (logoStream == null) {
+            throw new FileNotFoundException("Agrotruck report logo not found on the classpath.");
+        }
+        return logoStream;
+    }
 
 }

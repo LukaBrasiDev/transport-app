@@ -2,6 +2,7 @@ package pl.lukabrasi.transportapp.controller;
 
 import net.sf.jasperreports.engine.DefaultJasperReportsContext;
 import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JasperExportManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.export.HtmlExporter;
 import net.sf.jasperreports.export.SimpleExporterInput;
@@ -9,6 +10,10 @@ import net.sf.jasperreports.export.SimpleHtmlExporterOutput;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -21,12 +26,13 @@ import pl.lukabrasi.transportapp.model.Order;
 import pl.lukabrasi.transportapp.model.User;
 import pl.lukabrasi.transportapp.service.OrderService;
 
-import javax.servlet.http.HttpServletResponse;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.io.StringWriter;
 import java.net.UnknownHostException;
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.Calendar;
@@ -1255,32 +1261,38 @@ public class OrderController {
     }
 
     @PostMapping("/raporty/spedytorzy")
-    public String getOrdersInWeekSped (@ModelAttribute
-                                               ReportForm reportForm,
-                                  Model model, HttpServletResponse response) throws IOException, JRException {
+    public ResponseEntity<?> getOrdersInWeekSped(@ModelAttribute ReportForm reportForm) throws JRException, IOException {
         if (!userSession.isLogin()) {
-            return "redirect:/";
+            return ResponseEntity.status(HttpStatus.FOUND).header(HttpHeaders.LOCATION, "/").build();
         }
-        if (reportForm.getReportFormat().equalsIgnoreCase("PDF")) {
-            orderService.getMonthRaportByPerson( LocalDate.parse(reportForm.getLoadDate()+"-01",  DateTimeFormatter.ofPattern("yyyy-MM-dd")), reportForm.getPerson(), reportForm.getReportFormat());
+        LocalDate reportMonth = LocalDate.parse(reportForm.getLoadDate() + "-01", DateTimeFormatter.ISO_LOCAL_DATE);
+        JasperPrint jasperPrint = orderService.getMonthRaportByPerson(reportMonth, reportForm.getPerson());
+
+        if ("PDF".equalsIgnoreCase(reportForm.getReportFormat())) {
+            byte[] pdf = JasperExportManager.exportReportToPdf(jasperPrint);
+            String safePerson = reportForm.getPerson() == null
+                    ? "report"
+                    : reportForm.getPerson().replaceAll("[^A-Za-z0-9._-]", "_");
+            String filename = "Agrotruck_raport_miesieczny_" + safePerson + "_"
+                    + reportMonth.format(DateTimeFormatter.ofPattern("yyyy-MM")) + ".pdf";
+            return ResponseEntity.ok()
+                    .contentType(MediaType.APPLICATION_PDF)
+                    .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + filename + "\"")
+                    .contentLength(pdf.length)
+                    .body(pdf);
         }
 
-        if (reportForm.getReportFormat().equalsIgnoreCase("html")) {
-            response.setContentType("text/html");
-            JasperPrint jasperPrint = null;
-            jasperPrint = orderService.getMonthRaportByPerson(LocalDate.parse(reportForm.getLoadDate()+"-01",  DateTimeFormatter.ofPattern("yyyy-MM-dd")), reportForm.getPerson(), reportForm.getReportFormat());
+        if ("HTML".equalsIgnoreCase(reportForm.getReportFormat())) {
+            StringWriter html = new StringWriter();
             HtmlExporter htmlExporter = new HtmlExporter(DefaultJasperReportsContext.getInstance());
             htmlExporter.setExporterInput(new SimpleExporterInput(jasperPrint));
-            htmlExporter.setExporterOutput(new SimpleHtmlExporterOutput(response.getWriter()));
+            htmlExporter.setExporterOutput(new SimpleHtmlExporterOutput(html));
             htmlExporter.exportReport();
-
+            return ResponseEntity.ok()
+                    .contentType(new MediaType("text", "html", java.nio.charset.StandardCharsets.UTF_8))
+                    .body(html.toString());
         }
-        model.addAttribute("selectedUser", reportForm.getPerson());
-        model.addAttribute("selectedLoadDate", reportForm.getLoadDate());
-        model.addAttribute("users", orderService.getUsers());
-        model.addAttribute("logged", userSession.getUserEntity());
-
-        return "charts2";
+        return ResponseEntity.badRequest().build();
     }
 
 
@@ -1383,19 +1395,18 @@ public class OrderController {
     }
 
     @PostMapping("/oferta")
-    public String getOfert (@ModelAttribute
-                                               OrderForm orderForm,
-                                       Model model, HttpServletResponse response) throws IOException, JRException {
+    public ResponseEntity<?> getOfert() throws JRException, IOException {
         if (!userSession.isLogin()) {
-            return "redirect:/";
+            return ResponseEntity.status(HttpStatus.FOUND).header(HttpHeaders.LOCATION, "/").build();
         }
-        orderService.getOfert();
-        model.addAttribute("kilometers", orderForm.getKilometers());
-        model.addAttribute("selectedLoadDate", orderForm.getLoadDate());
-        model.addAttribute("users", orderService.getUsers());
-        model.addAttribute("logged", userSession.getUserEntity());
-
-        return "order";
+        byte[] docx = orderService.getOfert();
+        String filename = "Agrotruck_oferta_"
+                + LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss")) + ".docx";
+        return ResponseEntity.ok()
+                .contentType(MediaType.parseMediaType("application/vnd.openxmlformats-officedocument.wordprocessingml.document"))
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + filename + "\"")
+                .contentLength(docx.length)
+                .body(docx);
     }
 
 }

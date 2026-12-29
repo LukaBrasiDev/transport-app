@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.16.0.final using JasperReports Library version 6.16.0-48579d909b7943b64690c65c71e07e0b80981928  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="MTW_Landscape" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="df013db5-f76e-44d3-b0df-bcbc46d93160">
-    <property name="net.sf.jasperreports.export.character.encoding" value="Cp1252"/>
+    <property name="net.sf.jasperreports.export.character.encoding" value="UTF-8"/>
     <property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
     <style name="Title" fontName="DejaVu Sans" fontSize="50" isBold="true" pdfEncoding="Cp1250"/>
     <style name="SubTitle" forecolor="#736343" fontName="DejaVu Sans" fontSize="18" pdfEncoding="Cp1250"/>
@@ -39,7 +39,7 @@
     <title>
         <band height="65" splitType="Stretch">
             <frame>
-                <reportElement mode="Opaque" x="-21" y="0" width="843" height="38" forecolor="#D0B48E" backcolor="#6495ED" uuid="a88ebd82-e710-4d3e-b3e5-3e70bf53cfce">
+                <reportElement mode="Opaque" x="-21" y="0" width="843" height="38" forecolor="#E2A51B" backcolor="#08763D" uuid="a88ebd82-e710-4d3e-b3e5-3e70bf53cfce">
                     <property name="com.jaspersoft.studio.unit.height" value="px"/>
                 </reportElement>
             </frame>
@@ -54,7 +54,7 @@
                     <property name="com.jaspersoft.studio.unit.y" value="px"/>
                 </reportElement>
                 <box>
-                    <pen lineColor="#96C8FF"/>
+                    <pen lineColor="#E2A51B"/>
                 </box>
                 <textElement textAlignment="Left">
                     <font fontName="DejaVu Sans" size="16" isBold="true"/>
@@ -67,7 +67,7 @@
                     <property name="com.jaspersoft.studio.unit.x" value="px"/>
                 </reportElement>
                 <box>
-                    <pen lineColor="#96C8FF"/>
+                    <pen lineColor="#E2A51B"/>
                 </box>
                 <textElement textAlignment="Right">
                     <font fontName="DejaVu Sans" size="16" isBold="true"/>
@@ -90,7 +90,7 @@
                     <property name="com.jaspersoft.studio.unit.y" value="px"/>
                 </reportElement>
                 <box>
-                    <pen lineColor="#96C8FF"/>
+                    <pen lineColor="#E2A51B"/>
                 </box>
                 <textElement textAlignment="Left">
                     <font fontName="DejaVu Sans" size="16" isBold="true"/>
@@ -102,7 +102,7 @@
                     <property name="com.jaspersoft.studio.unit.y" value="px"/>
                 </reportElement>
                 <box>
-                    <pen lineColor="#96C8FF"/>
+                    <pen lineColor="#E2A51B"/>
                 </box>
                 <textElement textAlignment="Right">
                     <font fontName="DejaVu Sans" size="16" isBold="true" pdfEncoding="Cp1250"/>
@@ -321,7 +321,7 @@
     <pageFooter>
         <band height="25" splitType="Stretch">
             <frame>
-                <reportElement mode="Opaque" x="-21" y="1" width="843" height="24" forecolor="#D0B48E" backcolor="#FFFFFF" uuid="5d8169bd-4a75-48c8-8a68-6d3ad5ba9402"/>
+                <reportElement mode="Opaque" x="-21" y="1" width="843" height="24" forecolor="#E2A51B" backcolor="#FFFFFF" uuid="5d8169bd-4a75-48c8-8a68-6d3ad5ba9402"/>
                 <textField evaluationTime="Report">
                     <reportElement style="Column header" x="783" y="1" width="40" height="20" forecolor="#000000" uuid="e5e27efa-b599-499b-9ca3-848cb511cb7b"/>
                     <textElement verticalAlignment="Middle">
@@ -350,7 +350,7 @@
         <band height="117">
             <property name="com.jaspersoft.studio.unit.height" value="px"/>
             <frame>
-                <reportElement mode="Opaque" x="-21" y="15" width="843" height="50" forecolor="#D0B48E" backcolor="#6495ED" uuid="79206cfe-4095-4c71-a1be-c52e4f372133">
+                <reportElement mode="Opaque" x="-21" y="15" width="843" height="50" forecolor="#E2A51B" backcolor="#08763D" uuid="79206cfe-4095-4c71-a1be-c52e4f372133">
                     <property name="com.jaspersoft.studio.unit.height" value="px"/>
                 </reportElement>
                 <staticText>
