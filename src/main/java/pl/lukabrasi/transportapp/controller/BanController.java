@@ -128,9 +128,13 @@ public class BanController {
 
     }*/
 
-    @RequestMapping(value = "/zakazy/usun/{id}", method = RequestMethod.GET)
+    @PostMapping("/zakazy/usun/{id}")
     public String delete(@PathVariable(value = "id") Long id) {
         if (!userSession.isLogin()) {
+            return "redirect:/";
+        }
+        String role = userSession.getUserEntity().getRole();
+        if (!"1".equals(role) && !"3".equals(role)) {
             return "redirect:/";
         }
 

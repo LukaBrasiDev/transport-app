@@ -26,5 +26,5 @@ HELP.md
 /build/
 mvnw
 mvnw.cmd
-/src/main/resources/config.properties
+/src/main/resources/application.properties
 ./mvn

@@ -73,25 +73,16 @@ public class FreighterBaseController {
     }*/
 
     @GetMapping("/bazaprzewoznikow/{id}")
-    public String register(
-            @PathVariable Long id,
-            @ModelAttribute FreighterBaseForm freighterBaseForm,
-            Model model) {
+    public String register(@PathVariable Long id) {
         if (!userSession.isLogin()) {
             return "redirect:/";
         }
-        model.addAttribute("freighterbase", orderService.getFreighterBaseById(id));
-        model.addAttribute("logged", userSession.getUserEntity());
-        model.addAttribute("users", orderService.getUsers());
-        orderService.updateFreighterBase(id, freighterBaseForm);
-
-        return "editfreighterbase";
-
+        return "redirect:/bazaprzewoznikowedycja/" + id;
     }
 
-    @RequestMapping(value = "/bazaprzewoznikow/usun/{id}", method = RequestMethod.GET)
+    @PostMapping("/bazaprzewoznikow/usun/{id}")
     public String delete(@PathVariable(value = "id") Long id) {
-        if (!userSession.isLogin()) {
+        if (!userSession.isLogin() || !"3".equals(userSession.getUserEntity().getRole())) {
             return "redirect:/";
         }
 

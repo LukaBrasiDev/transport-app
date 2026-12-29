@@ -37,8 +37,10 @@
         <td><span th:text="${f.info}"></span></td>
           <td>
             <a class="btn btn-outline-success btn-sm" th:href="@{/bazaprzewoznikowedycja/{id}(id=${f.id})}" role="button">Edycja</a>
-            <a th:if="${logged.role} ==3" class="btn btn-outline-danger btn-sm" th:href="@{/bazaprzewoznikow/usun/{id}(id=${f.id})}" role="button"
-               onclick="return confirm('Czy na pewno chcesz usunąć ten wiersz?')">Usuń</a>
+            <form th:if="${logged.role} ==3" method="post" th:action="@{/bazaprzewoznikow/usun/{id}(id=${f.id})}" style="display:inline">
+                <button class="btn btn-outline-danger btn-sm" type="submit"
+                        onclick="return confirm('Czy na pewno chcesz usunąć ten wiersz?')">Usuń</button>
+            </form>
         </td>
     </tr>
 </table>

@@ -12,6 +12,8 @@ import pl.lukabrasi.transportapp.auth.services.UserSession;
 import pl.lukabrasi.transportapp.form.UserForm;
 import pl.lukabrasi.transportapp.service.OrderService;
 
+import java.util.Objects;
+
 @Controller
 public class UserController {
 
@@ -79,6 +81,18 @@ public class UserController {
             @ModelAttribute UserForm userForm) {
         if (!userSession.isLogin()) {
             return "redirect:/";
+        }
+        boolean isAdmin = "3".equals(userSession.getUserEntity().getRole());
+        if (!isAdmin && !Objects.equals(userSession.getUserEntity().getId(), id)) {
+            return "redirect:/";
+        }
+        if (isAdmin) {
+            if (userForm.getActive() == null) {
+                userForm.setActive(false);
+            }
+        } else {
+            userForm.setRole(null);
+            userForm.setActive(null);
         }
        userService.updateUser(id, userForm);
         return "redirect:/uzytkownicy";

@@ -61,12 +61,17 @@ public class UserService {
             return LoginResponse.BAD_CREDENTIALS;
         }
 
-        if (!getBCrypt().matches(loginForm.getPassword(), userOptional.get().getPassword())) {
+        User user = userOptional.get();
+        if (Boolean.FALSE.equals(user.getActive())) {
+            return LoginResponse.BANNED;
+        }
+
+        if (!getBCrypt().matches(loginForm.getPassword(), user.getPassword())) {
             return LoginResponse.BAD_CREDENTIALS;
         }
 
         userSession.setLogin(true);
-        userSession.setUserEntity(userOptional.get());
+        userSession.setUserEntity(user);
         return LoginResponse.SUCCESS;
     }
 
@@ -77,16 +82,20 @@ public class UserService {
 
     public OrderService.ActionResponse updateUser(Long id, UserForm userForm) {
         Optional<User> optionalUser = userRepository.findById(id);
+        if (!optionalUser.isPresent()) {
+            return OrderService.ActionResponse.ERROR;
+        }
 
         optionalUser.get().setEmail(userForm.getEmail());
         optionalUser.get().setTelephone(userForm.getTelephone());
-       /* if(userForm.getActive() != null){*/
-        optionalUser.get().setActive(userForm.getActive());/*}*/
+        if (userForm.getActive() != null) {
+            optionalUser.get().setActive(userForm.getActive());
+        }
         if(userForm.getRole() != null) {
             optionalUser.get().setRole(userForm.getRole());
         }
         //optionalUser.get().setPassword(userForm.getPassword());
-        if(!userForm.getPassword().trim().isEmpty()){
+        if(userForm.getPassword() != null && !userForm.getPassword().trim().isEmpty()){
             optionalUser.get().setPassword(getBCrypt().encode(userForm.getPassword()));
         }
         userRepository.save(optionalUser.get());
