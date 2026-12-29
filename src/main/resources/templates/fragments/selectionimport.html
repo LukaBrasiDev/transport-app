@@ -1,4 +1,4 @@
-<div th:fragment="selection" class="container-fluid" style="background-color: #6495ED">
+<div th:fragment="selection" class="container-fluid selection-toolbar">
 
     <div style="padding-top: 25px;padding-bottom: 20px">
         <div class="container-fluid">
@@ -22,19 +22,19 @@
                     <p>Wyszukiwanie tur według tygodni (od czwartku do środy):</p>
                     <div class="btn-group" role="group" aria-label="Basic example">
                         <a href="/naszeauta/tydzien/3poprzednie" type="submit" title="3 tygodnie wstecz"
-                           class="btn btn-danger btn-lg"> <<< </a>
+                           class="btn btn-outline-secondary btn-lg"> <<< </a>
                         <a href="/naszeauta/tydzien/2poprzednie" type="submit" title="2 tygodnie wstecz"
-                           class="btn btn-danger btn-lg"> << </a>
+                           class="btn btn-outline-secondary btn-lg"> << </a>
                         <a href="/naszeauta/tydzien/poprzedni" type="submit" title="poprzedni tydzień"
-                           class="btn btn-danger btn-lg"> < </a>
+                           class="btn btn-outline-secondary btn-lg"> < </a>
                     </div>
                     <div class="btn-group-vertical">
-                        <a href="/naszeauta/tydzien" type="submit" class="btn btn-danger btn-lg">AKTUALNY TYDZIEŃ</a>
+                        <a href="/naszeauta/tydzien" type="submit" class="btn btn-primary btn-lg">AKTUALNY TYDZIEŃ</a>
                     <!--    <a href="/naszeauta/tydzienbrak" type="submit" class="btn btn-outline-danger  btn-sm">brak
                             powrotu</a>-->
                     </div>
                     <a href="/naszeauta/tydzien/nastepny" type="submit" title="następny tydzień"
-                       class="btn btn-danger btn-lg"> > </a>
+                       class="btn btn-outline-secondary btn-lg"> > </a>
                 </div>
             </div>
         </div>

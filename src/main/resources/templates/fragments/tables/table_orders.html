@@ -54,21 +54,21 @@
         <td><span th:if="${one.freighter!=null}" th:text="${one.freighter.freighterName}"></span></td>
         <td><span th:if="${one.user!=null}" th:text="${one.user.userName}"></span></td>
         <td>
-            <span style="background-color:#d9534f;color:black"
+            <span class="order-status status-danger"
                   th:if="${#dates.format(#dates.createNow(), 'yyyy-MM-dd') > #temporals.format(one.loadDate, 'yyyy-MM-dd')} and ${one.user==null}">#wolna#spad</span>
-            <span style="background-color:#5bc0de"
+            <span class="order-status status-available"
                   th:if="${#dates.format(#dates.createNow(), 'yyyy-MM-dd') < #temporals.format(one.loadDate, 'yyyy-MM-dd')} and ${one.user==null}">#wolna</span>
-            <span style="background-color:#5bc0de"
+            <span class="order-status status-available"
                   th:if="${#dates.format(#dates.createNow(), 'yyyy-MM-dd') == #temporals.format(one.loadDate, 'yyyy-MM-dd')} and ${one.user==null}">#wolna</span>
-            <span style="background-color:#5cb85c" th:if="${one.user!=null} and ${one.user.userName!='STORNO'}">#sprzedana</span>
-            <span style="background-color:gray"
+            <span class="order-status status-success" th:if="${one.user!=null} and ${one.user.userName!='STORNO'}">#sprzedana</span>
+            <span class="order-status status-neutral"
                   th:if="${one.user!=null} and ${one.user.userName=='STORNO'}">#storno</span>
-            <span style="background-color:lightgreen"
+            <span class="order-status status-company"
                   th:if="${one.freighter!=null} and ${one.freighter.freighterName=='MTW'}">#MTW</span>
         </td>
 
         <td>
-            <a th:if="${logged.role} == 2 OR ${logged.role} ==3" class="btn btn-outline-danger btn-sm" th:href="@{/edycjazlecenie/{id}(id=${one.id})}" role="button">Edycja</a>
+            <a th:if="${logged.role} == 2 OR ${logged.role} ==3" class="btn btn-outline-primary btn-sm" th:href="@{/edycjazlecenie/{id}(id=${one.id})}" role="button">Edycja</a>
         </td>
     </tr>
     </tbody>

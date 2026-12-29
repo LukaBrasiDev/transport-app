@@ -30,7 +30,7 @@
         </tr>
 
     </table>
-    <div class="container-fluid" style="background-color: lightgrey">
+    <div class="container-fluid form-section">
         <div style="padding-top: 25px;padding-bottom: 25px">
             <p style="font-weight: bold">EDYCJA:</p>
             <form th:action="@{/edycjamiasto/{id}(id=${settings.id})}" th:object="${settings}" method="post">
@@ -63,7 +63,7 @@
                     <div class="col-sm-3"></div>
                     <div class="col-sm-9">
                         <button type="submit" class="btn btn-success">ZAPISZ</button>
-                        <a href="/stawki" class="btn btn-danger">ANULUJ</a>
+                        <a href="/stawki" class="btn btn-outline-secondary">ANULUJ</a>
                     </div>
                 </div>
             </form>

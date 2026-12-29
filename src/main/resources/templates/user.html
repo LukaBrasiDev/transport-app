@@ -3,7 +3,7 @@
 <head th:replace="fragments/header :: header"></head>
 <body>
 <nav th:replace="fragments/navbar :: navbar"></nav>
-<div th:if="${info!=null}" style="display:flex;justify-content:center;align-items:center;background-color: #6495ED">
+<div th:if="${info!=null}" class="feedback-banner">
     <div class="alert">
         <th:block th:if="${info!=null}" th:switch="${info}">
 <span th:case="*{info.ERROR}" th:text="#{Order.info.error}"

@@ -87,7 +87,7 @@
 
 
 <!--
-<div th:if="${info!=null}" style="display:flex;justify-content:center;align-items:center;background-color: #6495ED">
+<div th:if="${info!=null}" class="feedback-banner">
     <div class="alert">
         <th:block th:if="${info!=null}" th:switch="${info}">
 <span th:case="*{info.ERROR}" th:text="#{Order.info.error}"
@@ -101,7 +101,7 @@
 
 
 <!--formularz start-->
-<div class="container-fluid" style="background-color: lightgrey">
+<div class="container-fluid form-section">
     <div style="padding-top: 25px;padding-bottom: 25px">
         <p style="font-weight: bold">EDYCJA</p>
         <form method="post" th:action="@{/edycjaimport/{id}(id=${order.id})}" th:object="${order}">

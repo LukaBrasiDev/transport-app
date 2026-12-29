@@ -7,7 +7,7 @@
 <div th:replace="fragments/selection :: selection"></div>
 
 
-<div th:if="${info!=null}" style="display:flex;justify-content:center;align-items:center;background-color: #6495ED">
+<div th:if="${info!=null}" class="feedback-banner">
     <div class="alert">
         <th:block th:if="${info!=null}" th:switch="${info}">
 <span th:case="*{info.ERROR}" th:text="#{Order.info.error}"
@@ -29,8 +29,8 @@
 <!--formularz dodania tury start-->
 <div class="container-fluid">
     <div class="row">
-        <div class="col" style="background-color: #f98686;border-radius: 10px"><div th:replace="fragments/forms/form_ordernew :: ordernew"></div></div>
-        <div class="col" style="background-color: #8ac7db;border-radius: 10px"><div th:replace="fragments/forms/form_ordernewimport :: ordernewimport"></div></div>
+        <div class="col entry-panel entry-panel-export"><div th:replace="fragments/forms/form_ordernew :: ordernew"></div></div>
+        <div class="col entry-panel entry-panel-import"><div th:replace="fragments/forms/form_ordernewimport :: ordernewimport"></div></div>
     </div>
 </div>
 <!--formularz dodania tury koniec-->

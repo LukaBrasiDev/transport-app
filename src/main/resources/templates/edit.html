@@ -53,7 +53,7 @@
         <td><span th:if="${order.user!=null}" th:text="${order.getUser().userName}"></span></td>
     </tr>
 </table>
-<div th:if="${info!=null}" style="display:flex;justify-content:center;align-items:center;background-color: #6495ED">
+<div th:if="${info!=null}" class="feedback-banner">
     <div class="alert">
         <th:block th:if="${info!=null}" th:switch="${info}">
 <span th:case="*{info.ERROR}" th:text="#{Order.info.error}"
@@ -65,7 +65,7 @@
     </div>
 </div>
 <!--formularz start-->
-<div class="container-fluid" style="background-color: lightgrey">
+<div class="container-fluid form-section">
     <div style="padding-top: 25px;padding-bottom: 25px">
         <p style="font-weight: bold">EDYCJA</p>
         <form method="post" th:action="@{/edycjazlecenie/{id}(id=${order.id})}" th:object="${order}">

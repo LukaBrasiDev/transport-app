@@ -32,7 +32,7 @@
 </table>
 <!-- koniec tabelki -->
 <!--formularz EDYCJI start-->
-<div class="container-fluid" style="background-color: lightgrey">
+<div class="container-fluid form-section">
     <div style="padding-top: 25px;padding-bottom: 25px">
         <p style="font-weight: bold">EDYTUJ:</p>
         <form method="post" th:action="@{/edycjafabryka/{id}(id=${factories.id})}" th:object="${factories}">
@@ -94,7 +94,7 @@
                 </div>
                 <div class="col-sm-2">
                     <button type="submit" class="btn btn-success">ZAPISZ</button>
-                    <a href="/fabryki" class="btn btn-danger">ANULUJ</a>
+                    <a href="/fabryki" class="btn btn-outline-secondary">ANULUJ</a>
                 </div>
             </div>
         </form>
