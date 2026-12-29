@@ -202,6 +202,15 @@ a:hover {
   box-shadow: 0 0 0 0.2rem rgba(8, 118, 61, 0.18);
 }
 
+html[data-theme="dark"] .form-control:disabled,
+html[data-theme="dark"] .form-control[readonly],
+html[data-theme="dark"] .custom-select:disabled {
+  color: var(--muted);
+  background-color: #26342b;
+  border-color: var(--border);
+  opacity: 1;
+}
+
 .form-control.field-export,
 .custom-select.field-export {
   border: 2px solid var(--brand-green);

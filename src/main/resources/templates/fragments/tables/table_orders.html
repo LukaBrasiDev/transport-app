@@ -64,7 +64,7 @@
             <span class="order-status status-neutral"
                   th:if="${one.user!=null} and ${one.user.userName=='STORNO'}">#storno</span>
             <span class="order-status status-company"
-                th:if="${one.freighter!=null} and (${#strings.toUpperCase(one.freighter.freighterName)=='MTW' or #strings.toUpperCase(one.freighter.freighterName).startsWith('AGROTRUCK')})">#FLOTA</span>
+                th:if="${one.freighter!=null} and (${#strings.toUpperCase(one.freighter.freighterName)=='MTW' or #strings.toUpperCase(one.freighter.freighterName).startsWith('AGROTRUCK')})">#NASZE</span>
         </td>
 
         <td>
