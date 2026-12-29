@@ -2,6 +2,7 @@
     --brand-green: #08763d;
     --brand-green-deep: #075d32;
     --brand-green-soft: #e8f1e9;
+    --brand-focus: rgba(8, 118, 61, 0.25);
     --brand-gold: #e2a51b;
     --page-bg: #f3f6f2;
     --surface: #ffffff;
@@ -17,6 +18,7 @@ html[data-theme="dark"] {
     --brand-green: #43a96c;
     --brand-green-deep: #17653a;
     --brand-green-soft: #21372a;
+    --brand-focus: rgba(67, 169, 108, 0.35);
     --brand-gold: #d7a63b;
     --page-bg: #121a15;
     --surface: #1c2820;
@@ -188,15 +190,20 @@ a:hover {
 }
 
 .chart-range .btn-outline-primary.range-selected:not(:disabled):not(.disabled),
-.chart-range .btn-outline-primary.range-selected:not(:disabled):not(.disabled):hover,
 .chart-range .btn-outline-primary.range-selected:not(:disabled):not(.disabled):focus {
   color: #ffffff;
-  background-color: #007bff;
-  border-color: #007bff;
+  background-color: var(--brand-green);
+  border-color: var(--brand-green);
+}
+
+.chart-range .btn-outline-primary.range-selected:not(:disabled):not(.disabled):hover {
+  color: #ffffff;
+  background-color: var(--brand-green-deep);
+  border-color: var(--brand-green-deep);
 }
 
 .chart-range .btn-outline-primary.range-selected:not(:disabled):not(.disabled):focus {
-  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+  box-shadow: 0 0 0 0.2rem var(--brand-focus);
 }
 
 .form-control,

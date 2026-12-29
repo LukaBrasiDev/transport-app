@@ -1229,19 +1229,20 @@ public class OrderController {
         List<Integer> weeklyWojcik = new ArrayList<>();
         List<Integer> weeklyCountry = new ArrayList<>();
         List<Integer> weeklyOther = new ArrayList<>();
-        LocalDate weekStartDate = dateFrom.minusDays(dateFrom.getDayOfWeek().getValue() % 7);
-        while (!weekStartDate.isAfter(dateTo)) {
+        LocalDate firstWeekStart = dateFrom.minusDays(dateFrom.getDayOfWeek().getValue() % 7);
+        LocalDate weekStartDate = dateTo.minusDays(dateTo.getDayOfWeek().getValue() % 7);
+        WeekFields sundayWeeks = WeekFields.SUNDAY_START;
+        while (!weekStartDate.isBefore(firstWeekStart)) {
             int[] totals = weeklyTotals.getOrDefault(weekStartDate, new int[4]);
             weekStarts.add(weekStartDate);
-                WeekFields sundayWeeks = WeekFields.SUNDAY_START;
-                weekLabels.add(String.format("%d-W%02d",
+            weekLabels.add(String.format("%d-W%02d",
                     weekStartDate.get(sundayWeeks.weekBasedYear()),
                     weekStartDate.get(sundayWeeks.weekOfWeekBasedYear())));
             weeklyBega.add(totals[0]);
             weeklyWojcik.add(totals[1]);
             weeklyCountry.add(totals[2]);
             weeklyOther.add(totals[3]);
-            weekStartDate = weekStartDate.plusWeeks(1);
+            weekStartDate = weekStartDate.minusWeeks(1);
         }
 
         model.addAttribute("fromMonth", startMonth.toString());
