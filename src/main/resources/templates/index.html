@@ -1,14 +1,19 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org/" lang="en">
 <head th:replace="fragments/header :: header"></head>
-<body>
-<div class="row">
-        <div class="col-sm">
-
+<body class="auth-page">
+<button class="btn btn-sm theme-toggle auth-theme-toggle" type="button" data-theme-toggle
+        aria-label="Zmień motyw" aria-pressed="false">Tryb jasny</button>
+<main class="auth-shell">
+    <section class="auth-visual" aria-label="Flota Agrotruck">
+        <img class="auth-fleet" src="/images/agrotruck-fleet.jpg" alt="Samochody ciężarowe Agrotruck">
+        <div class="auth-visual-brand">
+            <img class="brand-logo" src="/images/agrotruck-logo.jpg" alt="">
+            <div><strong>Agrotruck</strong><span>Sp. z o.o.</span></div>
         </div>
-        <div class="col-sm">
-            <h2><br> </h2>
-            <h3 class="h3 mb-3 font-weight-normal">Logowanie:</h3>
+    </section>
+    <section class="auth-content">
+            <h1 class="auth-heading">Logowanie</h1>
             <th:block th:if="${info!=null}" th:switch="${info}">
                 <span th:case="*{info.BAD_CREDENTIALS}" th:text="#{Login.info.bad.credentials}"
                       th:class="${'alert alert-danger'}"></span>
@@ -31,11 +36,7 @@
 
             <p class="mt-3 mb-3 text-muted"> </p>
 
-        </div>
-        <div class="col-sm">
-
-        </div>
-    </div>
-</div>
+    </section>
+</main>
 </body>
 </html>

@@ -1,10 +1,13 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org/" lang="en">
+<html xmlns:th="http://www.thymeleaf.org/" lang="pl">
 <head>
     <meta charset="UTF-8">
-    <title>Pogoda Online</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Agrotruck Sp. z o.o.</title>
+        <script src="/js/theme.js"></script>
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css"
           integrity="sha384-GJzZqFGwb1QTTN6wy59ffF1BuGJpLSa9DkKMp0DgiMDm4iYMj70gZWKYbI706tWS" crossorigin="anonymous">
+    <link href="/css/styl.css" rel="stylesheet" type="text/css">
     <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
             integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
             crossorigin="anonymous"></script>
@@ -16,16 +19,18 @@
             crossorigin="anonymous"></script>
 
 </head>
-<body class="text-center">
+<body class="text-center auth-page">
+<button class="btn btn-sm theme-toggle auth-theme-toggle" type="button" data-theme-toggle
+    aria-label="Zmień motyw" aria-pressed="false">Tryb jasny</button>
 
-<div class="container">
+<div class="container auth-register-shell">
     <div class="row">
-        <div class="col-sm">
-
-        </div>
-        <div class="col-sm">
-            <h2><br>MTW</h2>
-            <h3 class="h3 mb-3 font-weight-normal">Rejestracja użytkownika:</h3>
+        <div class="col-sm-12">
+            <div class="auth-register-brand">
+                <img class="brand-logo" src="/images/agrotruck-logo.jpg" alt="">
+                <strong>Agrotruck <small>Sp. z o.o.</small></strong>
+            </div>
+            <h1 class="h3 mb-3 font-weight-normal auth-heading">Rejestracja użytkownika</h1>
             <th:block th:if="${info!=null}" th:switch="${info}">
                 <span th:case="*{info.BAD_CREDENTIALS}" th:text="#{Register.info.bad.credentials}"
                       th:class="${'alert alert-danger'}"></span>
@@ -51,10 +56,7 @@
             </form>
             <div class="mt-3">
                 <a href="/">Logowanie</a></div>
-            <p class="mt-3 mb-3 text-muted">MTW Logistic</p>
-
-        </div>
-        <div class="col-sm">
+            <p class="mt-3 mb-3 text-muted">Agrotruck Sp. z o.o.</p>
 
         </div>
     </div>
