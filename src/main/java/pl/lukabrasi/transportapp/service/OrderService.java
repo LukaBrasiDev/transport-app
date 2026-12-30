@@ -485,6 +485,7 @@ public class OrderService {
         orderNew.setIsImport(true);
         orderNew.setComment(orderForm.getComment());
         orderNew.setKilometers(orderForm.getKilometers());
+        orderNew.setKilometersImp(orderForm.getKilometersImp());
         orderNew.setPriceExpected(orderForm.getPriceExpected());
         setPriceBreakdown(orderNew, orderForm);
         orderNew.setPriceConfirmed(orderForm.getPriceConfirmed());

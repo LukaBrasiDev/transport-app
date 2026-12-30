@@ -180,6 +180,13 @@
                 </div>
             </div>
             <div class="form-group row" th:if="${logged.role} == 2 OR ${logged.role} == 3 OR ${logged.role} == 21">
+                <label for="inputKilometersImp" class="col-sm-2 col-form-label">KM IMPORTU</label>
+                <div class="col-sm-2">
+                    <input class="form-control field-import" id="inputKilometersImp" name="kilometersImp"
+                           type="number" step="1" min="0" th:value="${order.getKilometersImp()}">
+                </div>
+            </div>
+            <div class="form-group row" th:if="${logged.role} == 2 OR ${logged.role} == 3 OR ${logged.role} == 21">
                 <label for="inputEmail367789" class="col-sm-2 col-form-label">STAWKA</label>
                 <div class="col-sm-2">
                           <input class="form-control field-import" id="inputEmail367789" name="priceImp" type="number" step="1"

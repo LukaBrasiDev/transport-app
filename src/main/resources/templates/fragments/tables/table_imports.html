@@ -1,33 +1,35 @@
 <table th:fragment="tableimports" class="table table-sm table-bordered table-hover table-imports" id="export"
        xmlns:th="http://www.thymeleaf.org/">
     <colgroup>
-        <col style="width: 6.09%">
-        <col style="width: 10.45%">
-        <col style="width: 5.22%">
+        <col style="width: 5.72%">
+        <col style="width: 9.82%">
+        <col style="width: 4.91%">
         <col class="noScreen" style="width: 0">
         <col class="noScreen" style="width: 0">
-        <col style="width: 5.22%">
-        <col style="width: 5.22%">
-        <col style="width: 7.83%">
-        <col style="width: 7.83%">
-        <col style="width: 3.64%">
-        <col style="width: 3.64%">
-        <col style="width: 3.64%">
-        <col style="width: 3.79%">
-        <col style="width: 3.68%">
-        <col style="width: 2.5%">
-        <col style="width: 2.5%">
-        <col style="width: 7.83%">
-        <col style="width: 7.83%">
-        <col style="width: 3.49%">
-        <col style="width: 5.22%">
-        <col style="width: 4.38%">
+        <col style="width: 4.91%">
+        <col style="width: 4.91%">
+        <col style="width: 7.36%">
+        <col style="width: 7.36%">
+        <col style="width: 3.42%">
+        <col style="width: 3.42%">
+        <col style="width: 3.42%">
+        <col style="width: 3.56%">
+        <col style="width: 3.46%">
+        <col style="width: 2.35%">
+        <col style="width: 2.35%">
+        <col style="width: 7.36%">
+        <col style="width: 7.36%">
+        <col style="width: 3%">
+        <col style="width: 3.28%">
+        <col style="width: 3%">
+        <col style="width: 4.91%">
+        <col style="width: 4.12%">
     </colgroup>
     <thead>
     <tr style="font-weight: bold">
         <td id="nic1" colspan="11">EXPORT</td>
         <td class="cabotage-header" colspan="3">KABOTAŻ</td>
-        <td id="nic2" class="import" colspan="5">IMPORT</td>
+        <td id="nic2" class="import" colspan="7">IMPORT</td>
     </tr>
     <tr style="font-weight: bold">
         <td class="nic">TURA</td>
@@ -48,7 +50,9 @@
         <td class="cabotage-header">STAWKA KM</td>
         <td class="import">SKĄD</td>
         <td class="import">DOKĄD</td>
+        <td class="import">KM</td>
         <td id="nic5" class="import">STAWKA IMP.</td>
+        <td class="import">STAWKA KM</td>
         <td id="nic10" class="import">OBRÓT</td>
         <td id="nic9"></td>
     </tr>
@@ -105,9 +109,16 @@
             <span th:if="${one.cityCodesImp!=null}"
                   th:text="${one.cityCodesImp}"></span>
             </td>
+            <td class="import">
+                <span th:if="${one.kilometersImp!=null}" th:text="${one.kilometersImp} + ' km'"></span>
+            </td>
             <td class="nic">
            <span th:if="${one.priceImp!=null}"
                  th:text="${#numbers.formatDecimal(one.priceImp,0,0,'COMMA')}"></span>
+            </td>
+            <td class="import">
+                <span th:if="${one.priceImp!=null and one.kilometersImp!=null and one.kilometersImp > 0}"
+                    th:text="${#numbers.formatDecimal(one.priceImp / one.kilometersImp,1,2,'COMMA')} + ' €/km'"></span>
             </td>
             <td class="nic" th:with="basePrice=${one.basePrice}?:0,cabotage=${one.cabotage}?:0,priceImp=${one.priceImp}?:0">
                 <span
@@ -135,7 +146,9 @@
             <td></td>
             <td></td>
             <td></td>
+            <td></td>
             <td class="nic"></td>
+            <td></td>
             <td class="nic"></td>
             <td></td>
             <td></td>
