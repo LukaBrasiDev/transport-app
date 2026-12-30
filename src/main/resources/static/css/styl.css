@@ -165,6 +165,23 @@ background-color: var(--brand-green-deep);
         background: var(--table-hover);
     }
 
+  .driver-name-link {
+    color: var(--brand-green-deep);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    white-space: nowrap;
+  }
+
+  .driver-name-link:hover,
+  .driver-name-link:focus {
+    color: var(--brand-green);
+  }
+
+  .driver-info {
+    overflow-wrap: anywhere;
+  }
+
   @media (min-width: 768px) {
     .table-responsive > .table-imports {
       width: 100%;

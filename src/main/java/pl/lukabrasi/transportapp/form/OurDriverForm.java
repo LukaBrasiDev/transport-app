@@ -9,6 +9,7 @@ public class OurDriverForm {
     private String driverSurname;
     private String driverCar;
     private String driverSemitrailer;
+    private String info;
     private User user;
     private Boolean active;
 }

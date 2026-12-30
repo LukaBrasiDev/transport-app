@@ -26,6 +26,8 @@ public class OurDriver {
     String driverCar;
     private @Column(name = "driver_semitrailer")
     String driverSemitrailer;
+    private @Column(name = "info")
+    String info;
     private @Column(name = "active")
     Boolean active;
     @ManyToOne(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.DETACH, CascadeType.REFRESH})
