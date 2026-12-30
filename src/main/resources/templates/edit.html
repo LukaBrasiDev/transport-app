@@ -135,10 +135,24 @@
                 </div>
             </div>
             <div class="form-group row">
-                <label for="inputEmail5" class="col-sm-2 col-form-label">CENA NASZA</label>
+                <label for="inputBasePrice" class="col-sm-2 col-form-label">CENA PODST.</label>
                 <div class="col-sm-2">
-                    <input name="price" th:value="${order.getPrice()}" type="number" step="1" class="form-control"
-                           id="inputEmail5">
+                    <input name="basePrice" th:value="${order.getBasePrice()}" type="number" step="1" class="form-control"
+                           id="inputBasePrice">
+                </div>
+            </div>
+            <div class="form-group row">
+                <label for="inputFuelSurcharge" class="col-sm-2 col-form-label">DOPŁ. PALIWOWA</label>
+                <div class="col-sm-2">
+                    <input name="fuelSurcharge" th:value="${order.getFuelSurcharge()}" type="number" step="1" class="form-control"
+                           id="inputFuelSurcharge">
+                </div>
+            </div>
+            <div class="form-group row">
+                <label for="inputSeasonalSurcharge" class="col-sm-2 col-form-label">DOPŁ. SEZONOWA</label>
+                <div class="col-sm-2">
+                    <input name="seasonalSurcharge" th:value="${order.getSeasonalSurcharge()}" type="number" step="1" class="form-control"
+                           id="inputSeasonalSurcharge">
                 </div>
             </div>
             <div class="form-group row">

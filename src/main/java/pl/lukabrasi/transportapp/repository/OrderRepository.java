@@ -3,6 +3,7 @@ package pl.lukabrasi.transportapp.repository;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import pl.lukabrasi.transportapp.dto.ReportMonthPerson;
@@ -11,6 +12,13 @@ import java.time.LocalDate;
 import java.util.List;
 
 public interface OrderRepository extends JpaRepository<Order, Long> {
+
+        @Modifying
+        @Query(value = "UPDATE orders SET price_base = COALESCE(price_base, price, 0), " +
+                        "fuel_surcharge = COALESCE(fuel_surcharge, 0), " +
+                        "seasonal_surcharge = COALESCE(seasonal_surcharge, 0) " +
+                        "WHERE price_base IS NULL OR fuel_surcharge IS NULL OR seasonal_surcharge IS NULL", nativeQuery = true)
+        int backfillPriceBreakdown();
 
     Page<Order> findAllByOrderNumberContainsOrderByLoadDateAscLoadingCityAsc(String searchStr, Pageable pageable);
 

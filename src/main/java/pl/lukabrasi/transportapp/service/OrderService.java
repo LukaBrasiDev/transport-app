@@ -7,7 +7,9 @@ import net.sf.jasperreports.export.Exporter;
 import net.sf.jasperreports.export.SimpleExporterInput;
 import net.sf.jasperreports.export.SimpleOutputStreamExporterOutput;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.context.event.EventListener;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -52,6 +54,25 @@ public class OrderService {
 
     @Autowired
     private ApplicationEventPublisher eventPublisher;
+
+    @EventListener(ApplicationReadyEvent.class)
+    @Transactional
+    public void backfillPriceBreakdown() {
+        orderRepository.backfillPriceBreakdown();
+    }
+
+    private void setPriceBreakdown(Order order, OrderForm orderForm) {
+        BigDecimal basePrice = orderForm.getBasePrice() == null ? BigDecimal.ZERO : orderForm.getBasePrice();
+        BigDecimal fuelSurcharge = orderForm.getFuelSurcharge() == null
+                ? BigDecimal.ZERO : orderForm.getFuelSurcharge();
+        BigDecimal seasonalSurcharge = orderForm.getSeasonalSurcharge() == null
+                ? BigDecimal.ZERO : orderForm.getSeasonalSurcharge();
+
+        order.setBasePrice(basePrice);
+        order.setFuelSurcharge(fuelSurcharge);
+        order.setSeasonalSurcharge(seasonalSurcharge);
+        order.setPrice(basePrice.add(fuelSurcharge).add(seasonalSurcharge));
+    }
 
 
     public enum ActionResponse {
@@ -404,7 +425,7 @@ public class OrderService {
         orderNew.setComment(orderForm.getComment());
         orderNew.setKilometers(orderForm.getKilometers());
         orderNew.setPriceExpected(orderForm.getPriceExpected());
-        orderNew.setPrice(orderForm.getPrice());
+        setPriceBreakdown(orderNew, orderForm);
         orderNew.setPriceConfirmed(orderForm.getPriceConfirmed());
         orderNew.setFreighterPrice(orderForm.getFreighterPrice());
         orderNew.setUser(orderForm.getUser());
@@ -465,7 +486,7 @@ public class OrderService {
         orderNew.setComment(orderForm.getComment());
         orderNew.setKilometers(orderForm.getKilometers());
         orderNew.setPriceExpected(orderForm.getPriceExpected());
-        orderNew.setPrice(orderForm.getPrice());
+        setPriceBreakdown(orderNew, orderForm);
         orderNew.setPriceConfirmed(orderForm.getPriceConfirmed());
         orderNew.setFreighterPrice(orderForm.getFreighterPrice());
         orderNew.setUser(orderForm.getUser());
@@ -613,8 +634,9 @@ public class OrderService {
         optionalOrder.get().setComment(orderForm.getComment());
         optionalOrder.get().setKilometers(orderForm.getKilometers());
         optionalOrder.get().setPriceExpected(orderForm.getPriceExpected());
-        optionalOrder.get().setPrice(orderForm.getPrice());
-        if (orderForm.getPrice() != null) {
+        setPriceBreakdown(optionalOrder.get(), orderForm);
+        if (orderForm.getBasePrice() != null || orderForm.getFuelSurcharge() != null
+            || orderForm.getSeasonalSurcharge() != null) {
             optionalOrder.get().setPriceConfirmed(orderForm.getPriceConfirmed());
         }
         optionalOrder.get().setLoadHour(orderForm.getLoadHour());

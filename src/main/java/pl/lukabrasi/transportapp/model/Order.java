@@ -39,6 +39,15 @@ public class Order {
 
     private BigDecimal price;
 
+    private @Column(name = "price_base")
+    BigDecimal basePrice;
+
+    private @Column(name = "fuel_surcharge")
+    BigDecimal fuelSurcharge;
+
+    private @Column(name = "seasonal_surcharge")
+    BigDecimal seasonalSurcharge;
+
     private @Column(name = "price_confirmed")
     Boolean priceConfirmed;
 

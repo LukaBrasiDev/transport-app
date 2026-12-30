@@ -27,7 +27,9 @@ public class OrderForm {
     private String comment;
     private Integer kilometers;
     private String priceExpected;
-    private BigDecimal price;
+    private BigDecimal basePrice;
+    private BigDecimal fuelSurcharge;
+    private BigDecimal seasonalSurcharge;
     private Boolean priceConfirmed;
     private BigDecimal freighterPrice;
     private String freighter;
