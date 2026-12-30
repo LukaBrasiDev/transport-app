@@ -75,10 +75,9 @@
 <script>
 $(document).ready( function () {
   var table = $('#export').DataTable({
-    "rowsGroup" : [0],
     "displayLength": 200,
      "paging":   false,
- "order": [  [ 0, "desc" ]  ]
+ "order": []
         });
 } );
 </script>
@@ -100,19 +99,19 @@ function printDiv() {
          'table td:first-child {' +
         'width:9% !important;' +
               '}' +
-         'table td:nth-child(3) {' +
+         'table td:nth-child(2) {' +
         'width:15% !important;' +
               '}' +
-              'table td:nth-child(5) {' +
+              'table td:nth-child(4) {' +
         'width:8% !important;' +
               '}' +
-              'table td:nth-child(6) {' +
+              'table td:nth-child(5) {' +
         'width:8% !important;' +
               '}' +
          'td.nic {' +
         'display:none;' +
               '}' +
-                 '#nic, #nic1, #nic2, #nic3, #nic4, #nic5, #nic6, #nic7, #nic8, #nic9, #nic10, #nic11, #nic12{' +
+                 '#nic, #nic1, #nic2, #nic3, #nic4, #nic5, #nic6, #nic7, #nic8, #nic9, #nic10, #nic11{' +
         'display:none;' +
               '}' +
         '</style>';

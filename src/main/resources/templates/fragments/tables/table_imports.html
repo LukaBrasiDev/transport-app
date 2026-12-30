@@ -1,32 +1,30 @@
 <table th:fragment="tableimports" class="table table-sm table-bordered table-hover table-imports" id="export"
        xmlns:th="http://www.thymeleaf.org/">
     <colgroup>
-        <col style="width: 3.67%">
-        <col style="width: 6.42%">
-        <col style="width: 11.01%">
-        <col style="width: 5.5%">
+        <col style="width: 6.66%">
+        <col style="width: 11.43%">
+        <col style="width: 5.71%">
         <col class="noScreen" style="width: 0">
         <col class="noScreen" style="width: 0">
-        <col style="width: 5.5%">
-        <col style="width: 5.5%">
-        <col style="width: 8.26%">
-        <col style="width: 8.26%">
-        <col style="width: 3.67%">
-        <col style="width: 3.67%">
-        <col style="width: 8.26%">
-        <col style="width: 8.26%">
-        <col style="width: 3.67%">
-        <col style="width: 5.5%">
-        <col style="width: 8.26%">
-        <col style="width: 4.59%">
+        <col style="width: 5.71%">
+        <col style="width: 5.71%">
+        <col style="width: 8.57%">
+        <col style="width: 8.57%">
+        <col style="width: 3.81%">
+        <col style="width: 3.81%">
+        <col style="width: 8.57%">
+        <col style="width: 8.57%">
+        <col style="width: 3.81%">
+        <col style="width: 5.71%">
+        <col style="width: 8.57%">
+        <col style="width: 4.79%">
     </colgroup>
     <thead>
     <tr style="font-weight: bold">
-        <td id="nic1" colspan="9">EXPORT</td>
+            <td id="nic1" colspan="10">EXPORT</td>
         <td id="nic2" class="import" colspan="7">IMPORT</td>
     </tr>
     <tr style="font-weight: bold">
-        <td class="nic"></td>
         <td class="nic">TURA</td>
         <td>KIEROWCA</td>
         <td id="nic8">GDZIE SKOŃCZYŁ</td>
@@ -49,9 +47,6 @@
     <tbody>
     <th:block th:each="one : ${orders}">
         <tr th:if="${one.id!=null}"  th:class="${one.userImp!=null} ?( ${one.userImp!=' '}?'alternate':''):''">
-            <td class="pion"  id="nic12">
-                <div class="pion"><strong><span th:text="${one.user.userName}"></span></strong></div>
-            </td>
             <td class="nic"><strong><span th:text="${one.orderNumber}"></span></strong></td>
             <td><span th:if="${one.driver!=null}"
                       th:text="${one.driver.driverSurname}+' '+${one.driver.driverName}"></span>
@@ -110,9 +105,6 @@
     </th:block>
     <th:block th:if="${dr.active==true}" th:each="dr : ${driversFreeWeek}">
         <tr >
-            <td class="pion">
-                <div class="pion"><strong><span th:text="${dr.user.userName}"></span></strong></div>
-            </td>
             <td class="nic"></td>
             <td th:text="${dr.driverSurname}+' '+${dr.driverName}"></td>
             <td class="nic"></td>

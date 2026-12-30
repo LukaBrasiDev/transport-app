@@ -337,10 +337,11 @@ html[data-theme="dark"] .custom-select:disabled {
 .brand-logo-wide {
   width: 165px;
   height: auto;
-  border: 0;
-  border-radius: 0;
+  padding: 4px;
+  border: 2px solid var(--brand-green);
+  border-radius: 6px;
   object-fit: contain;
-  background-color: transparent;
+  background-color: #ffffff;
 }
 
 .brand-name {
