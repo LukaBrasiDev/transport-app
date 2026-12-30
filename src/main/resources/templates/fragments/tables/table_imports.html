@@ -26,8 +26,8 @@
     <thead>
     <tr style="font-weight: bold">
         <td id="nic1" colspan="13">EXPORT</td>
-        <td class="cabotage" colspan="3">KABOTAŻ</td>
-        <td id="nic2" class="import" colspan="4">IMPORT</td>
+        <td class="cabotage-header" colspan="3">KABOTAŻ</td>
+        <td id="nic2" class="import" colspan="5">IMPORT</td>
     </tr>
     <tr style="font-weight: bold">
         <td class="nic">TURA</td>
@@ -43,9 +43,9 @@
         <td class="nic">DOPŁ. PALIW.</td>
         <td class="nic">DOPŁ. SEZON.</td>
         <td class="nic">STAWKA KM</td>
-        <td class="cabotage">FRACHT</td>
-        <td class="cabotage">KM</td>
-        <td class="cabotage">STAWKA KM</td>
+        <td class="cabotage-header">FRACHT</td>
+        <td class="cabotage-header">KM</td>
+        <td class="cabotage-header">STAWKA KM</td>
         <td class="import">SKĄD</td>
         <td class="import">DOKĄD</td>
         <td id="nic5" class="import">STAWKA IMP.</td>
@@ -88,12 +88,12 @@
                 <span th:if="${one.kilometers != null and one.kilometers > 0}"
                       th:text="${#numbers.formatDecimal(exportRate / one.kilometers,1,2,'COMMA')} + ' €/km'"></span>
             </td>
-            <td class="cabotage">
+            <td>
                 <span th:if="${one.cabotage!=null}"
                       th:text="${#numbers.formatDecimal(one.cabotage,0,0,'COMMA')}"></span>
             </td>
-            <td class="cabotage" th:text="${one.cabotageKilometers}"></td>
-            <td class="cabotage">
+            <td th:text="${one.cabotageKilometers}"></td>
+            <td>
                 <span th:if="${one.cabotage!=null and one.cabotageKilometers!=null and one.cabotageKilometers > 0}"
                       th:text="${#numbers.formatDecimal(one.cabotage / one.cabotageKilometers,1,2,'COMMA')} + ' €/km'"></span>
             </td>
@@ -130,9 +130,9 @@
             <td class="nic"></td>
             <td class="nic"></td>
             <td class="nic"></td>
-            <td class="cabotage"></td>
-            <td class="cabotage"></td>
-            <td class="cabotage"></td>
+            <td></td>
+            <td></td>
+            <td></td>
             <td></td>
             <td></td>
             <td class="nic"></td>
