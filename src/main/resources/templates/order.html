@@ -39,7 +39,7 @@
 </div>
 <!--formularz dodania tury koniec-->
 <script>
-    $("table").tableExport({
+    var ordersTableExport = $("table").tableExport({
         formats: ["csv", "txt"],
         trimWhitespace: true,
         ignoreCols: [0, 1, 2, 3, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
@@ -82,16 +82,37 @@ tableDate = value
 
         var date = new Date(Number(dateParts[1]), Number(dateParts[2]) - 1, Number(dateParts[3]));
         var heading = document.createElement('tr');
+        heading.className = 'weekday-heading';
         var cell = document.createElement('th');
         cell.colSpan = row.cells.length;
         cell.scope = 'rowgroup';
         cell.style.textAlign = 'center';
-        cell.style.backgroundColor = '#e9ecef';
+        cell.style.backgroundColor = 'var(--table-alt)';
+        cell.style.color = 'var(--text)';
         cell.textContent = weekdays[date.getDay()];
         heading.appendChild(cell);
         row.parentNode.insertBefore(heading, row);
         previousDate = dateText;
     });
+
+    var ordersTable = document.getElementById('export');
+    var txtButton = ordersTable.querySelector('caption button.txt');
+    txtButton.addEventListener('click', function (event) {
+        event.stopImmediatePropagation();
+        var exportData = ordersTableExport.getExportData()[ordersTable.getAttribute(ordersTableExport.tableKey)].txt;
+        var lines = Array.from(ordersTable.querySelectorAll('thead > tr, tbody > tr, tfoot > tr')).map(function (row) {
+            if (row.classList.contains('weekday-heading')) {
+                return row.textContent.trim();
+            }
+            return Array.from(row.querySelectorAll('th, td')).filter(function (cell, index) {
+                return ordersTableExport.settings.ignoreCols.indexOf(index) === -1;
+            }).map(function (cell) {
+                return ordersTableExport.settings.formatValue(cell.textContent);
+            }).join(ordersTableExport.formatConfig.txt.separator);
+        });
+        ordersTableExport.export2file(lines.join(ordersTableExport.rowDel), exportData.mimeType,
+                exportData.filename, exportData.fileExtension, exportData.merges, exportData.RTL, exportData.sheetname);
+    }, true);
 </script>
 </body>
 </html>
