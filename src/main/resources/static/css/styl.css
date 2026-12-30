@@ -644,6 +644,31 @@ html[data-theme="dark"] .auth-register-shell {
   border-bottom: 1px solid var(--border);
 }
 
+.edit-form-group {
+  min-width: 0;
+  margin: 0 0 1rem;
+  padding: 12px 14px 2px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.edit-form-group legend {
+  width: auto;
+  margin: 0;
+  padding: 0 8px;
+  color: var(--brand-green-deep);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.edit-form-group-cabotage {
+  border-color: var(--brand-green);
+}
+
+.edit-form-group-import {
+  border-color: var(--brand-gold);
+}
+
 .selection-toolbar {
   padding: 12px 0;
   background-color: var(--brand-green-soft);

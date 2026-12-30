@@ -5,80 +5,90 @@
 
 <nav th:replace="fragments/navbar :: navbar"></nav>
 
-<table th:fragment="tableimports" class="table-sm table-bordered table-hover" id="export"
-       xmlns:th="http://www.thymeleaf.org/">
+<div class="table-responsive">
+<table class="table table-sm table-bordered table-hover" id="editOrderSummary">
     <thead>
     <tr style="font-weight: bold">
-        <td colspan="7">EXPORT</td>
-        <td class="import" colspan="4">IMPORT</td>
+        <td colspan="13">EXPORT</td>
+        <td class="cabotage-header" colspan="3">KABOTAŻ</td>
+        <td class="import" colspan="6">IMPORT</td>
     </tr>
     <tr style="font-weight: bold">
-        <td style="width: 6%">TURA</td>
-        <td style="width: 10%">KIEROWCA</td>
-        <td style="width: 9%">GDZIE SKOŃCZYŁ</td>
-        <td style="width: 4%">DATA ZAŁ.</td>
-        <td style="width: 9%">FABRYKA</td>
-        <td style="width: 9%">OSTATNI ROZŁAD.</td>
-       <td style="width: 8%">KIEDY KOŃCZY</td>
-  <!--      <td style="width: 9%">DATA DOK.</td>-->
-
-       <!-- <td class="import" style="width: 9%">DOJAZD KM</td>-->
-        <td class="import" style="width: 9%">KABOTAŻ</td>
-        <td class="import" style="width: 9%">SKĄD</td>
-        <td class="import" style="width: 9%">DOKĄD</td>
-        <td class="import" style="width: 9%">STAWKA</td>
-<!--        <td class="import" style="width: 9%">DATA DOK.</td>-->
+        <td>TURA</td>
+        <td>KIEROWCA</td>
+        <td>GDZIE SKOŃCZYŁ</td>
+        <td class="noScreen">CIĄGNIK</td>
+        <td class="noScreen">NACZEPA</td>
+        <td>DATA ZAŁ.</td>
+        <td>FABRYKA</td>
+        <td>GDZIE KOŃCZY</td>
+        <td>KIEDY KOŃCZY</td>
+        <td>CENA PODST.</td>
+        <td>DOPŁ. PALIW.</td>
+        <td>DOPŁ. SEZON.</td>
+        <td>STAWKA KM</td>
+        <td class="cabotage-header">FRACHT</td>
+        <td class="cabotage-header">KM</td>
+        <td class="cabotage-header">STAWKA KM</td>
+        <td class="import">SKĄD</td>
+        <td class="import">DOKĄD</td>
+        <td class="import">KM</td>
+        <td class="import">STAWKA IMP.</td>
+        <td class="import">STAWKA KM</td>
+        <td class="import">OBRÓT</td>
     </tr>
     </thead>
     <tbody>
     <tr>
         <td><strong><span th:text="${order.orderNumber}"></span></strong></td>
         <td><span th:if="${order.driver!=null}"
-                  th:text="${#strings.substring(order.driver.driverName,0,1)}  + '.' + ${order.driver.driverSurname}"></span>
+                th:text="${order.driver.driverName + ' ' + order.driver.driverSurname}"></span>
         </td>
         <td>
             <span th:if="${order.nextLoadingCityImp!=null}"
                   th:text="${order.nextLoadingCityImp}"></span>
         </td>
-        <td><span th:text="${order.loadDate}"></span></td>
-        <td><span th:text="${order.cabotage}"></span></td>
-        <td><span th:if="${order.factory!=null}"
-                  th:text="${order.loadingCity}"></span></td>
+          <td class="noScreen"><span th:if="${order.driver!=null}" th:text="${order.driver.driverCar}"></span></td>
+          <td class="noScreen"><span th:if="${order.driver!=null}" th:text="${order.driver.driverSemitrailer}"></span></td>
+          <td th:text="${order.loadDate}"></td>
+          <td th:text="${order.loadingCity}"></td>
         <td>
             <span th:if="${order.cityCodes!=null}"
                   th:text="${#strings.arraySplit(order.cityCodes, ',')[#arrays.length(#strings.arraySplit(order.cityCodes, ',')) - 1]}"></span>
         </td>
-        <td>
-            <span th:if="${order.exportEnd!=null}"
-                  th:text="${order.exportEnd}"></span>
-        </td>
-<!--        <td>
-            <span th:if="${order.docDateExp!=null}"
-                  th:text="${order.docDateExp}"></span>
-        </td>-->
-<!--        <td>
-           <span th:if="${order.kilometersImp!=null}"
-                 th:text="${order.kilometersImp}+ ' km'"></span>
-        </td>-->
-        <td>
-            <span th:if="${order.loadingCityImp!=null}"
-                  th:text="${order.loadingCityImp}"></span>
-        </td>
-        <td>
-            <span th:if="${order.cityCodesImp!=null}"
-                  th:text="${order.cityCodesImp}"></span>
-        </td>
-        <td>
-            <span th:if="${order.priceImp!=null}"
-                  th:text="${order.priceImp}+ ' €'"></span>
-        </td>
-  <!--      <td>
-            <span th:if="${order.docDateImp!=null}"
-                  th:text="${order.docDateImp}"></span>
-        </td>-->
+          <td th:text="${order.exportEnd}"></td>
+          <td th:text="${#numbers.formatDecimal(order.basePrice,0,0,'COMMA')} + ' €'"></td>
+          <td th:text="${#numbers.formatDecimal(order.fuelSurcharge,0,0,'COMMA')} + ' €'"></td>
+          <td th:text="${#numbers.formatDecimal(order.seasonalSurcharge,0,0,'COMMA')} + ' €'"></td>
+          <td th:with="exportRate=${(order.basePrice?:0) + (order.fuelSurcharge?:0) + (order.seasonalSurcharge?:0)}">
+            <span th:if="${order.kilometers!=null and order.kilometers>0}"
+                th:text="${#numbers.formatDecimal(exportRate / order.kilometers,1,2,'COMMA')} + ' €/km'"></span>
+          </td>
+        <td><span th:if="${order.cabotage!=null}"
+              th:text="${#numbers.formatDecimal(order.cabotage,0,0,'COMMA')} + ' €'"></span></td>
+        <td><span th:if="${order.cabotageKilometers!=null}"
+              th:text="${order.cabotageKilometers} + ' km'"></span></td>
+          <td>
+            <span th:if="${order.cabotage!=null and order.cabotageKilometers!=null and order.cabotageKilometers>0}"
+                th:text="${#numbers.formatDecimal(order.cabotage / order.cabotageKilometers,1,2,'COMMA')} + ' €/km'"></span>
+          </td>
+          <td th:text="${order.loadingCityImp}"></td>
+          <td th:text="${order.cityCodesImp}"></td>
+        <td><span th:if="${order.kilometersImp!=null}"
+              th:text="${order.kilometersImp} + ' km'"></span></td>
+        <td><span th:if="${order.priceImp!=null}"
+              th:text="${#numbers.formatDecimal(order.priceImp,0,0,'COMMA')} + ' €'"></span></td>
+          <td>
+            <span th:if="${order.priceImp!=null and order.kilometersImp!=null and order.kilometersImp>0}"
+                th:text="${#numbers.formatDecimal(order.priceImp / order.kilometersImp,1,2,'COMMA')} + ' €/km'"></span>
+          </td>
+          <td th:with="turnover=${order.price}?:0,cabotage=${order.cabotage}?:0,priceImp=${order.priceImp}?:0"
+            th:style="${turnover+cabotage+priceImp<4000} ? 'color:red' : ''"
+            th:text="${#numbers.formatDecimal(turnover+cabotage+priceImp,0,0,'COMMA')} + ' €'"></td>
     </tr>
     </tbody>
 </table>
+    </div>
 
 
 <!--
@@ -108,6 +118,8 @@
                 </div>
             </div>
 
+            <fieldset class="edit-form-group edit-form-group-export">
+                <legend>EXPORT</legend>
             <div class="form-group row" th:if="${logged.role} == 2 OR ${logged.role} == 3 OR ${logged.role} == 21">
                 <label for="otherFieldDiv" class="col-sm-2 col-form-label">KIEROWCA</label>
                 <div class="col-sm-2" th:object="${drivers}">
@@ -137,6 +149,7 @@
                               id="inputEmail47">
                 </div>
             </div>
+            </fieldset>
         <!--    <div class="form-group row" th:if="${logged.role} == 1 OR ${logged.role} == 3">
                 <label for="inputEmail4" class="col-sm-2 col-form-label">DATA DOK. EXP.</label>
                 <div class="col-sm-2">
@@ -151,6 +164,8 @@
                               th:value="${order.getKilometersImp()}">
                 </div>
             </div>-->
+            <fieldset class="edit-form-group edit-form-group-cabotage">
+                <legend>KABOTAŻ</legend>
             <div class="form-group row" th:if="${logged.role} == 2 OR ${logged.role} == 3 OR ${logged.role} == 21">
                 <label for="inputCabotage" class="col-sm-2 col-form-label">FRACHT</label>
                 <div class="col-sm-2">
@@ -165,6 +180,9 @@
                            type="number" step="1" min="0" th:value="${order.getCabotageKilometers()}">
                 </div>
             </div>
+            </fieldset>
+            <fieldset class="edit-form-group edit-form-group-import">
+                <legend>IMPORT</legend>
             <div class="form-group row" th:if="${logged.role} == 2 OR ${logged.role} == 3 OR ${logged.role} == 21">
                 <label for="inputEmail36" class="col-sm-2 col-form-label">SKĄD</label>
                 <div class="col-sm-2">
@@ -193,6 +211,7 @@
                               th:value="${order.getPriceImp()}">
                 </div>
             </div>
+            </fieldset>
            <!-- <div class="form-group row" th:if="${logged.role} == 1 OR ${logged.role} == 3">
                 <label for="inputEmail48" class="col-sm-2 col-form-label">DATA DOK. IMP.</label>
                 <div class="col-sm-2">

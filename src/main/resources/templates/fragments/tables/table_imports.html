@@ -124,9 +124,9 @@
                 <span th:if="${one.priceImp!=null and one.kilometersImp!=null and one.kilometersImp > 0}"
                     th:text="${#numbers.formatDecimal(one.priceImp / one.kilometersImp,1,2,'COMMA')} + ' €/km'"></span>
             </td>
-            <td class="nic" th:with="basePrice=${one.basePrice}?:0,cabotage=${one.cabotage}?:0,priceImp=${one.priceImp}?:0">
+            <td class="nic" th:with="price=${one.price}?:0,cabotage=${one.cabotage}?:0,priceImp=${one.priceImp}?:0">
                 <span
-                        th:style="${basePrice+cabotage+priceImp<4000} ? 'color:red' : ''" th:text="${#numbers.formatDecimal(basePrice+cabotage+priceImp,0,0,'COMMA')} +' €'"></span></td>
+                        th:style="${price+cabotage+priceImp<4000} ? 'color:red' : ''" th:text="${#numbers.formatDecimal(price+cabotage+priceImp,0,0,'COMMA')} +' €'"></span></td>
             <td class="nic">
                 <a th:if="${logged.role} == 2 OR ${logged.role} ==3 OR ${logged.role} ==1 OR ${logged.role} ==21"
                    class="btn btn-outline-primary btn-sm" th:href="@{/edycjaimport/{id}(id=${one.id})}"
