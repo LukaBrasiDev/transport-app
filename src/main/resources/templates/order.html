@@ -70,5 +70,28 @@ $("#export tbody tr").each(function(i) {
 tableDate = value
 });
 </script>
+<script th:if="${#strings.contains(#httpServletRequest.requestURI, '/zlecenia/tydzien')}">
+    var weekdays = ['NIEDZIELA', 'PONIEDZIAŁEK', 'WTOREK', 'ŚRODA', 'CZWARTEK', 'PIĄTEK', 'SOBOTA'];
+    var previousDate = null;
+    document.querySelectorAll('#export tbody tr').forEach(function (row) {
+        var dateText = row.cells[3].textContent.trim();
+        var dateParts = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateText);
+        if (!dateParts || dateText === previousDate) {
+            return;
+        }
+
+        var date = new Date(Number(dateParts[1]), Number(dateParts[2]) - 1, Number(dateParts[3]));
+        var heading = document.createElement('tr');
+        var cell = document.createElement('th');
+        cell.colSpan = row.cells.length;
+        cell.scope = 'rowgroup';
+        cell.style.textAlign = 'center';
+        cell.style.backgroundColor = '#e9ecef';
+        cell.textContent = weekdays[date.getDay()];
+        heading.appendChild(cell);
+        row.parentNode.insertBefore(heading, row);
+        previousDate = dateText;
+    });
+</script>
 </body>
 </html>
