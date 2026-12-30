@@ -100,9 +100,9 @@ tableDate = value
     txtButton.addEventListener('click', function (event) {
         event.stopImmediatePropagation();
         var exportData = ordersTableExport.getExportData()[ordersTable.getAttribute(ordersTableExport.tableKey)].txt;
-        var lines = Array.from(ordersTable.querySelectorAll('tbody > tr')).map(function (row) {
+        var lines = Array.from(ordersTable.querySelectorAll('tbody > tr')).map(function (row, index) {
             if (row.classList.contains('weekday-heading')) {
-            return row.textContent.trim() + ordersTableExport.rowDel;
+            return (index ? ordersTableExport.rowDel : '') + row.textContent.trim() + ordersTableExport.rowDel;
             }
             return Array.from(row.querySelectorAll('th, td')).filter(function (cell, index) {
                 return ordersTableExport.settings.ignoreCols.indexOf(index) === -1;
