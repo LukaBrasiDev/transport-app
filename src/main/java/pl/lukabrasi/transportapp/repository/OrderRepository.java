@@ -37,7 +37,7 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
 
     //updated
     @Query(value = "SELECT o.* FROM orders o INNER JOIN freighter f ON o.fk_freighter = f.id " +
-            "where o.is_import IS NULL and (UPPER(f.freighter_name) = 'MTW' OR UPPER(f.freighter_name) LIKE 'AGROTRUCK%') " +
+            "where o.is_import IS NULL and (UPPER(REPLACE(f.freighter_name, ' ', '')) = 'MTW' OR UPPER(REPLACE(f.freighter_name, ' ', '')) LIKE 'AGROTRUCK%') " +
             "and o.date_load >= ?1 and o.date_load <= ?2 order by o.date_load desc, o.fk_user asc", nativeQuery = true)
     List<Order> findMTWOrdersInRange(LocalDate date1, LocalDate date2);
 
@@ -342,13 +342,13 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
             "FROM orders o\n" +
             "INNER JOIN freighter f ON o.fk_freighter = f.id\n" +
             "where year(o.date_load)=year(?1) and month(o.date_load)=month(?1) and o.fk_freighter IS NOT NULL " +
-            "and UPPER(f.freighter_name) <> 'MTW' and UPPER(f.freighter_name) NOT LIKE 'AGROTRUCK%'\n" +
+            "and UPPER(REPLACE(f.freighter_name, ' ', '')) <> 'MTW' and UPPER(REPLACE(f.freighter_name, ' ', '')) NOT LIKE 'AGROTRUCK%'\n" +
             "UNION ALL\n" +
             "SELECT count(o.id) as MTW\n" +
             "FROM orders o\n" +
             "INNER JOIN freighter f ON o.fk_freighter = f.id\n" +
             "where year(o.date_load)=year(?1) and month(o.date_load)=month(?1) " +
-            "and (UPPER(f.freighter_name)='MTW' OR UPPER(f.freighter_name) LIKE 'AGROTRUCK%')", nativeQuery = true)
+            "and (UPPER(REPLACE(f.freighter_name, ' ', ''))='MTW' OR UPPER(REPLACE(f.freighter_name, ' ', '')) LIKE 'AGROTRUCK%')", nativeQuery = true)
     List<Integer> soldByMtwCurrentMonth(LocalDate date1);
 
 
@@ -427,7 +427,7 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
 
     //updated
     @Query(value = "SELECT o.* FROM orders o INNER JOIN freighter f ON o.fk_freighter = f.id " +
-            "where o.is_import IS null and (UPPER(f.freighter_name) = 'MTW' OR UPPER(f.freighter_name) LIKE 'AGROTRUCK%') " +
+            "where o.is_import IS null and (UPPER(REPLACE(f.freighter_name, ' ', '')) = 'MTW' OR UPPER(REPLACE(f.freighter_name, ' ', '')) LIKE 'AGROTRUCK%') " +
             "order by o.date_load desc, o.fk_user asc", nativeQuery = true)
     Page<Order> findAllMTW(Pageable pageable);
 
@@ -439,7 +439,7 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
             "LEFT JOIN driver d ON o.fk_driver = d.id\n" +
             "where o.date_load between date_sub(curdate(), interval if(dayofweek(curdate())-5 >= 0, dayofweek(curdate())-5, dayofweek(curdate())-5+7) day)\n" +
             "and date_sub(curdate(), interval if(dayofweek(curdate())-5 >= 0, dayofweek(curdate())-5, dayofweek(curdate())-5+7) - 6 day)\n" +
-            "and (UPPER(f.freighter_name) = 'MTW' OR UPPER(f.freighter_name) LIKE 'AGROTRUCK%') and o.is_import IS NULL\n" + //
+            "and (UPPER(REPLACE(f.freighter_name, ' ', '')) = 'MTW' OR UPPER(REPLACE(f.freighter_name, ' ', '')) LIKE 'AGROTRUCK%') and o.is_import IS NULL\n" + //
             "order by u.user_name asc, d.driver_surname asc", nativeQuery = true)
     Page<Order> findCurrentWeekMTW(Pageable pageable);
 
@@ -449,7 +449,7 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
             "LEFT JOIN driver d ON o.fk_driver = d.id\n" +
             "where o.date_load between date_sub(curdate(), interval if(dayofweek(curdate())-5 >= 0, dayofweek(curdate())-5, dayofweek(curdate())-5+7) day)\n" +
             "and date_sub(curdate(), interval if(dayofweek(curdate())-5 >= 0, dayofweek(curdate())-5, dayofweek(curdate())-5+7) - 6 day)\n" +
-            "and (UPPER(f.freighter_name) = 'MTW' OR UPPER(f.freighter_name) LIKE 'AGROTRUCK%') and (o.loading_city_imp is NULL OR o.loading_city_imp = '')\n" +
+            "and (UPPER(REPLACE(f.freighter_name, ' ', '')) = 'MTW' OR UPPER(REPLACE(f.freighter_name, ' ', '')) LIKE 'AGROTRUCK%') and (o.loading_city_imp is NULL OR o.loading_city_imp = '')\n" +
             "order by u.user_name asc, o.date_load desc", nativeQuery = true)
     Page<Order> findCurrentWeekMTWempty(Pageable pageable);
 
@@ -459,7 +459,7 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
             "LEFT JOIN driver d ON o.fk_driver = d.id\n" +
             "where  o.date_load between date_sub((date_sub(curdate(), interval 7 day)), interval if(dayofweek((date_sub(curdate(), interval 7 day)))-5 >= 0, dayofweek((date_sub(curdate(), interval 7 day)))-5, dayofweek((date_sub(curdate(), interval 7 day)))-5+7) day)\n" +
             "and date_sub((date_sub(curdate(), interval 7 day)), interval if(dayofweek((date_sub(curdate(), interval 7 day)))-5 >= 0, dayofweek((date_sub(curdate(), interval 7 day)))-5, dayofweek((date_sub(curdate(), interval 7 day)))-5+7) - 6 day)\n" +
-            "and (UPPER(f.freighter_name) = 'MTW' OR UPPER(f.freighter_name) LIKE 'AGROTRUCK%') and o.is_import IS NULL\n" + //and o.is_import IS NOT true
+            "and (UPPER(REPLACE(f.freighter_name, ' ', '')) = 'MTW' OR UPPER(REPLACE(f.freighter_name, ' ', '')) LIKE 'AGROTRUCK%') and o.is_import IS NULL\n" + //and o.is_import IS NOT true
             "order by u.user_name asc, d.driver_surname asc", nativeQuery = true)
     Page<Order> findPreviousWeekMTW(Pageable pageable);
 
@@ -470,7 +470,7 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
             "LEFT JOIN driver d ON o.fk_driver = d.id\n" +
             "where o.date_load between date_sub((date_sub(curdate(), interval 14 day)), interval if(dayofweek((date_sub(curdate(), interval 14 day)))-5 >= 0, dayofweek((date_sub(curdate(), interval 14 day)))-5, dayofweek((date_sub(curdate(), interval 14 day)))-5+7) day)\n" +
             "and date_sub((date_sub(curdate(), interval 14 day)), interval if(dayofweek((date_sub(curdate(), interval 14 day)))-5 >= 0, dayofweek((date_sub(curdate(), interval 14 day)))-5, dayofweek((date_sub(curdate(), interval 14 day)))-5+7) - 6 day)\n" +
-            "and (UPPER(f.freighter_name) = 'MTW' OR UPPER(f.freighter_name) LIKE 'AGROTRUCK%') and o.is_import IS NULL\n" + //and o.is_import IS NOT true
+            "and (UPPER(REPLACE(f.freighter_name, ' ', '')) = 'MTW' OR UPPER(REPLACE(f.freighter_name, ' ', '')) LIKE 'AGROTRUCK%') and o.is_import IS NULL\n" + //and o.is_import IS NOT true
             "order by u.user_name asc, d.driver_surname asc", nativeQuery = true)
     Page<Order> find2PreviousWeekMTW(Pageable pageable);
 
@@ -480,7 +480,7 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
             "LEFT JOIN driver d ON o.fk_driver = d.id\n" +
             "where o.date_load between date_sub((date_sub(curdate(), interval 21 day)), interval if(dayofweek((date_sub(curdate(), interval 21 day)))-5 >= 0, dayofweek((date_sub(curdate(), interval 21 day)))-5, dayofweek((date_sub(curdate(), interval 21 day)))-5+7) day)\n" +
             "and date_sub((date_sub(curdate(), interval 21 day)), interval if(dayofweek((date_sub(curdate(), interval 21 day)))-5 >= 0, dayofweek((date_sub(curdate(), interval 21 day)))-5, dayofweek((date_sub(curdate(), interval 21 day)))-5+7) - 6 day)\n" +
-            "and (UPPER(f.freighter_name) = 'MTW' OR UPPER(f.freighter_name) LIKE 'AGROTRUCK%') and o.is_import IS NULL\n" + //
+            "and (UPPER(REPLACE(f.freighter_name, ' ', '')) = 'MTW' OR UPPER(REPLACE(f.freighter_name, ' ', '')) LIKE 'AGROTRUCK%') and o.is_import IS NULL\n" + //
             "order by u.user_name asc, d.driver_surname asc", nativeQuery = true)
     Page<Order> find3PreviousWeekMTW(Pageable pageable);
 
@@ -490,7 +490,7 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
             "LEFT JOIN driver d ON o.fk_driver = d.id\n" +
             "where o.date_load between date_sub((DATE_ADD(curdate(), INTERVAL 7 DAY)), interval if(dayofweek((DATE_ADD(curdate(), INTERVAL 7 DAY)))-5 >= 0, dayofweek((DATE_ADD(curdate(), INTERVAL 7 DAY)))-5, dayofweek((DATE_ADD(curdate(), INTERVAL 7 DAY)))-5+7) day)\n" +
             "and date_sub((DATE_ADD(curdate(), INTERVAL 7 DAY)), interval if(dayofweek((DATE_ADD(curdate(), INTERVAL 7 DAY)))-5 >= 0, dayofweek((DATE_ADD(curdate(), INTERVAL 7 DAY)))-5, dayofweek((DATE_ADD(curdate(), INTERVAL 7 DAY)))-5+7) - 6 day)\n" +
-            "and (UPPER(f.freighter_name) = 'MTW' OR UPPER(f.freighter_name) LIKE 'AGROTRUCK%') and o.is_import IS NULL\n" +
+            "and (UPPER(REPLACE(f.freighter_name, ' ', '')) = 'MTW' OR UPPER(REPLACE(f.freighter_name, ' ', '')) LIKE 'AGROTRUCK%') and o.is_import IS NULL\n" +
             "order by u.user_name asc, d.driver_surname asc", nativeQuery = true)
     Page<Order> findNextWeekMTW(Pageable pageable);
 

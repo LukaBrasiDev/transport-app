@@ -1287,7 +1287,7 @@ public class OrderController {
             String safePerson = reportForm.getPerson() == null
                     ? "report"
                     : reportForm.getPerson().replaceAll("[^A-Za-z0-9._-]", "_");
-            String filename = "Agrotruck_raport_miesieczny_" + safePerson + "_"
+            String filename = "Agro_Truck_raport_miesieczny_" + safePerson + "_"
                     + reportMonth.format(DateTimeFormatter.ofPattern("yyyy-MM")) + ".pdf";
             return ResponseEntity.ok()
                     .contentType(MediaType.APPLICATION_PDF)
@@ -1414,7 +1414,7 @@ public class OrderController {
             return ResponseEntity.status(HttpStatus.FOUND).header(HttpHeaders.LOCATION, "/").build();
         }
         byte[] docx = orderService.getOfert();
-        String filename = "Agrotruck_oferta_"
+        String filename = "Agro_Truck_oferta_"
                 + LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss")) + ".docx";
         return ResponseEntity.ok()
                 .contentType(MediaType.parseMediaType("application/vnd.openxmlformats-officedocument.wordprocessingml.document"))

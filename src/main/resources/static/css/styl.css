@@ -334,6 +334,15 @@ html[data-theme="dark"] .custom-select:disabled {
   background-color: #ffffff;
 }
 
+.brand-logo-wide {
+  width: 165px;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  object-fit: contain;
+  background-color: transparent;
+}
+
 .brand-name {
   margin-left: 9px;
   color: var(--brand-green-deep);

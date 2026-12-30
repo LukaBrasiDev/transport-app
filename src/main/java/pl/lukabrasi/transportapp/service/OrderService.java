@@ -638,7 +638,7 @@ public class OrderService {
         optionalOrder.get().setDriver(orderForm.getDriver());
         optionalOrder.get().setUser(orderForm.getUser());
         // Keep driver assignments for both carriers in the company fleet.
-        String normalizedFreighterName = namePrzewoznika.trim().toUpperCase(Locale.ROOT);
+        String normalizedFreighterName = namePrzewoznika.trim().toUpperCase(Locale.ROOT).replaceAll("\\s+", "");
         if (!normalizedFreighterName.equals("MTW") && !normalizedFreighterName.startsWith("AGROTRUCK")) {
             optionalOrder.get().setDriver(null);
         }
@@ -1069,9 +1069,9 @@ public class OrderService {
     }
 
     private InputStream getReportLogo() throws FileNotFoundException {
-        InputStream logoStream = getClass().getResourceAsStream("/static/images/agrotruck-logo.jpg");
+        InputStream logoStream = getClass().getResourceAsStream("/static/images/agro-truck-logo.jpg");
         if (logoStream == null) {
-            throw new FileNotFoundException("Agrotruck report logo not found on the classpath.");
+            throw new FileNotFoundException("Agro Truck report logo not found on the classpath.");
         }
         return logoStream;
     }

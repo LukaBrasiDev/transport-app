@@ -242,7 +242,8 @@
 </html>
 <script>
     $("#seeAnotherField").change(function() {
-  if ($(this).val() == "MTW") {
+    var freighterName = $(this).val().toUpperCase().replace(/\s+/g, "");
+    if (freighterName == "MTW" || freighterName.indexOf("AGROTRUCK") == 0) {
     $('#otherFieldDiv').show();
     $('#otherField').attr('required', '');
     $('#otherField').attr('data-error', 'Podanie kierowcy jest wymagane.');
