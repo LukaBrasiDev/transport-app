@@ -42,6 +42,7 @@ public class OrderForm {
     @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate docDateImp;
     private BigDecimal cabotage;
+    private Integer cabotageKilometers;
     private String loadingCityImp;
     private String nextLoadingCityImp;
     private String cityCodesImp;

@@ -4,6 +4,7 @@
     --brand-green-soft: #e8f1e9;
     --brand-focus: rgba(8, 118, 61, 0.25);
     --brand-gold: #e2a51b;
+    --cabotage-bg: rgba(8, 118, 61, 0.12);
     --page-bg: #f3f6f2;
     --surface: #ffffff;
     --text: #26332a;
@@ -20,6 +21,7 @@ html[data-theme="dark"] {
     --brand-green-soft: #21372a;
     --brand-focus: rgba(67, 169, 108, 0.35);
     --brand-gold: #d7a63b;
+    --cabotage-bg: rgba(67, 169, 108, 0.18);
     --page-bg: #121a15;
     --surface: #1c2820;
     --text: #e8f0e9;
@@ -81,6 +83,12 @@ thead{
      text-align:center;
      border-color:var(--border) !important;
  }
+
+.cabotage {
+  color: var(--text);
+  background-color: var(--cabotage-bg);
+  text-align: center;
+}
 
 
 .pion {

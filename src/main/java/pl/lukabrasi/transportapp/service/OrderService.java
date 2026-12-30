@@ -722,6 +722,9 @@ public class OrderService {
         if (orderForm.getCabotage() != null) {
             optionalOrder.get().setCabotage(orderForm.getCabotage());
         }
+        if (orderForm.getCabotageKilometers() != null) {
+            optionalOrder.get().setCabotageKilometers(orderForm.getCabotageKilometers());
+        }
         if (orderForm.getDocDateImp() != null) {
             optionalOrder.get().setDocDateImp(orderForm.getDocDateImp());
         }

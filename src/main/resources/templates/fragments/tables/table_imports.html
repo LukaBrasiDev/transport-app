@@ -1,30 +1,33 @@
 <table th:fragment="tableimports" class="table table-sm table-bordered table-hover table-imports" id="export"
        xmlns:th="http://www.thymeleaf.org/">
     <colgroup>
-        <col style="width: 6.42%">
-        <col style="width: 11.02%">
-        <col style="width: 5.51%">
+        <col style="width: 6.09%">
+        <col style="width: 10.45%">
+        <col style="width: 5.22%">
         <col class="noScreen" style="width: 0">
         <col class="noScreen" style="width: 0">
-        <col style="width: 5.51%">
-        <col style="width: 5.51%">
-        <col style="width: 8.26%">
-        <col style="width: 8.26%">
-        <col style="width: 3.84%">
-        <col style="width: 3.84%">
-        <col style="width: 3.84%">
-        <col style="width: 4%">
+        <col style="width: 5.22%">
+        <col style="width: 5.22%">
+        <col style="width: 7.83%">
+        <col style="width: 7.83%">
+        <col style="width: 3.64%">
+        <col style="width: 3.64%">
+        <col style="width: 3.64%">
+        <col style="width: 3.79%">
         <col style="width: 3.68%">
-        <col style="width: 8.26%">
-        <col style="width: 8.26%">
-        <col style="width: 3.68%">
-        <col style="width: 5.51%">
-        <col style="width: 4.6%">
+        <col style="width: 2.5%">
+        <col style="width: 2.5%">
+        <col style="width: 7.83%">
+        <col style="width: 7.83%">
+        <col style="width: 3.49%">
+        <col style="width: 5.22%">
+        <col style="width: 4.38%">
     </colgroup>
     <thead>
     <tr style="font-weight: bold">
-        <td id="nic1" colspan="11">EXPORT</td>
-        <td id="nic2" class="import" colspan="5">IMPORT</td>
+        <td id="nic1" colspan="13">EXPORT</td>
+        <td class="cabotage" colspan="3">KABOTAŻ</td>
+        <td id="nic2" class="import" colspan="4">IMPORT</td>
     </tr>
     <tr style="font-weight: bold">
         <td class="nic">TURA</td>
@@ -40,7 +43,9 @@
         <td class="nic">DOPŁ. PALIW.</td>
         <td class="nic">DOPŁ. SEZON.</td>
         <td class="nic">STAWKA KM</td>
-        <td id="nic11" class="import">KABOTAŻ</td>
+        <td class="cabotage">FRACHT</td>
+        <td class="cabotage">KM</td>
+        <td class="cabotage">STAWKA KM</td>
         <td class="import">SKĄD</td>
         <td class="import">DOKĄD</td>
         <td id="nic5" class="import">STAWKA IMP.</td>
@@ -83,9 +88,14 @@
                 <span th:if="${one.kilometers != null and one.kilometers > 0}"
                       th:text="${#numbers.formatDecimal(exportRate / one.kilometers,1,2,'COMMA')} + ' €/km'"></span>
             </td>
-                <td class="nic">
-                        <span th:if="${one.cabotage!=null}"
-                          th:text="${#numbers.formatDecimal(one.cabotage,0,0,'COMMA')}"></span>
+            <td class="cabotage">
+                <span th:if="${one.cabotage!=null}"
+                      th:text="${#numbers.formatDecimal(one.cabotage,0,0,'COMMA')}"></span>
+            </td>
+            <td class="cabotage" th:text="${one.cabotageKilometers}"></td>
+            <td class="cabotage">
+                <span th:if="${one.cabotage!=null and one.cabotageKilometers!=null and one.cabotageKilometers > 0}"
+                      th:text="${#numbers.formatDecimal(one.cabotage / one.cabotageKilometers,1,2,'COMMA')} + ' €/km'"></span>
             </td>
             <td>
             <span th:if="${one.loadingCityImp!=null}"
@@ -120,7 +130,9 @@
             <td class="nic"></td>
             <td class="nic"></td>
             <td class="nic"></td>
-            <td class="nic"></td>
+            <td class="cabotage"></td>
+            <td class="cabotage"></td>
+            <td class="cabotage"></td>
             <td></td>
             <td></td>
             <td class="nic"></td>

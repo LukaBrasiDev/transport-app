@@ -94,6 +94,9 @@ public class Order {
     private @Column(name = "cabotage")
     BigDecimal cabotage;
 
+    private @Column(name = "cabotage_kilometers")
+    Integer cabotageKilometers;
+
     private @Column(name = "doc_date_exp")
     @DateTimeFormat(pattern = "yyyy-MM-dd")
     LocalDate docDateExp;
