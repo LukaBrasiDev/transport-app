@@ -127,6 +127,7 @@ public class OrderService {
         ERROR,
         DUPLICAT,
         EDIT,
+        PRICE_EXPECTED_FORBIDDEN,
         PRICE_EXPECTED_INVALID,
         FREIGHTER_PRICE_TOO_HIGH,
         NOFACTORY,
@@ -639,13 +640,22 @@ public class OrderService {
         return ActionResponse.SUCCESS;
     }
     @Transactional
-    public ActionResponse updateOrder(Long id, OrderForm orderForm, String loggedUser) throws UnknownHostException {
+    public ActionResponse updateOrder(Long id, OrderForm orderForm, String loggedUser, String role) throws UnknownHostException {
+        Optional<Order> optionalOrder = orderRepository.findById(id);
+        if (!optionalOrder.isPresent()) {
+            return ActionResponse.ERROR;
+        }
+        String savedExpectedPrice = optionalOrder.get().getPriceExpected();
+        if (!"3".equals(role) && savedExpectedPrice != null && !savedExpectedPrice.trim().isEmpty()
+                && !Objects.equals(savedExpectedPrice, orderForm.getPriceExpected())) {
+            return ActionResponse.PRICE_EXPECTED_FORBIDDEN;
+        }
+
         ActionResponse priceValidation = validateFreighterPrice(orderForm);
         if (priceValidation != null) {
             return priceValidation;
         }
 
-        Optional<Order> optionalOrder = orderRepository.findById(id);
         String namePrzewoznika = orderForm.getFreighter() == null ? "" : orderForm.getFreighter().trim();
         String normalizedFreighterName = namePrzewoznika.toUpperCase(Locale.ROOT).replaceAll("\\s+", "");
         boolean companyFreighter = normalizedFreighterName.equals("MTW")

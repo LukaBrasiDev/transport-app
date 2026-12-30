@@ -1118,7 +1118,8 @@ public class OrderController {
             return "redirect:/";
         }
         String loggedUser = userSession.getUserEntity().getUserName();
-        OrderService.ActionResponse actionResponse = orderService.updateOrder(id, orderForm, loggedUser);
+        OrderService.ActionResponse actionResponse = orderService.updateOrder(id, orderForm, loggedUser,
+            userSession.getUserEntity().getRole());
         model.addAttribute("logged", userSession.getUserEntity());
         model.addAttribute("info", actionResponse);
         model.addAttribute("order", orderService.getOrderById(id));

@@ -59,6 +59,8 @@
 <span th:case="*{info.ERROR}" th:text="#{Order.info.error}"
       th:class="${'alert alert-danger'}"></span>
             <span th:case="*{info.DUPLICAT}" th:text="#{Order.info.duplicat}" th:class="${'alert alert-danger'}"></span>
+            <span th:case="*{info.PRICE_EXPECTED_FORBIDDEN}" th:text="#{Order.info.price.expected.forbidden}"
+                th:class="${'alert alert-danger'}"></span>
             <span th:case="*{info.PRICE_EXPECTED_INVALID}" th:text="#{Order.info.price.expected.invalid}"
                 th:class="${'alert alert-danger'}"></span>
             <span th:case="*{info.FREIGHTER_PRICE_TOO_HIGH}" th:text="#{Order.info.freighter.price.too.high}"
@@ -135,7 +137,8 @@
             <div class="form-group row">
                 <label for="inputEmail67" class="col-sm-2 col-form-label">CENA HANDEL</label>
                 <div class="col-sm-2">
-                    <input name="priceExpected" th:value="${order.getPriceExpected()}" type="text"                            class="form-control" id="inputEmail67">
+                          <input name="priceExpected" th:value="${order.getPriceExpected()}" type="text" class="form-control" id="inputEmail67"
+                              th:readonly="${logged.role != '3' and !#strings.isEmpty(order.priceExpected)}">
                 </div>
             </div>
             <div class="form-group row">
