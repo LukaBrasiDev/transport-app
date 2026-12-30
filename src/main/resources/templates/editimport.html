@@ -154,14 +154,14 @@
             <div class="form-group row" th:if="${logged.role} == 2 OR ${logged.role} == 3 OR ${logged.role} == 21">
                 <label for="inputCabotage" class="col-sm-2 col-form-label">FRACHT</label>
                 <div class="col-sm-2">
-                          <input class="form-control field-import" id="inputCabotage" name="cabotage" type="number" step="1"
+                          <input class="form-control field-cabotage" id="inputCabotage" name="cabotage" type="number" step="1"
                               th:value="${order.getCabotage()}">
                 </div>
             </div>
             <div class="form-group row" th:if="${logged.role} == 2 OR ${logged.role} == 3 OR ${logged.role} == 21">
                 <label for="inputCabotageKilometers" class="col-sm-2 col-form-label">KM KABOTAŻU</label>
                 <div class="col-sm-2">
-                    <input class="form-control field-import" id="inputCabotageKilometers" name="cabotageKilometers"
+                    <input class="form-control field-cabotage" id="inputCabotageKilometers" name="cabotageKilometers"
                            type="number" step="1" min="0" th:value="${order.getCabotageKilometers()}">
                 </div>
             </div>

@@ -3,6 +3,7 @@
     --brand-green-deep: #075d32;
     --brand-green-soft: #e8f1e9;
     --brand-focus: rgba(8, 118, 61, 0.25);
+    --cabotage-field-bg: #edf4eb;
     --brand-gold: #e2a51b;
     --cabotage-header-bg: #f0c55f;
     --page-bg: #f3f6f2;
@@ -20,6 +21,7 @@ html[data-theme="dark"] {
     --brand-green-deep: #17653a;
     --brand-green-soft: #21372a;
     --brand-focus: rgba(67, 169, 108, 0.35);
+    --cabotage-field-bg: #29382b;
     --brand-gold: #d7a63b;
     --cabotage-header-bg: #e5c27b;
     --page-bg: #121a15;
@@ -260,6 +262,11 @@ html[data-theme="dark"] .custom-select:disabled {
   border: 2px solid var(--brand-gold);
 }
 
+.form-control.field-cabotage {
+  background-color: var(--cabotage-field-bg);
+  border: 2px solid var(--brand-green);
+}
+
 .form-control.field-export:focus,
 .custom-select.field-export:focus {
   border-color: var(--brand-green-deep);
@@ -270,6 +277,12 @@ html[data-theme="dark"] .custom-select:disabled {
 .custom-select.field-import:focus {
   border-color: var(--brand-gold);
   box-shadow: 0 0 0 0.2rem rgba(226, 165, 27, 0.22);
+}
+
+.form-control.field-cabotage:focus {
+  background-color: var(--cabotage-field-bg);
+  border-color: var(--brand-green-deep);
+  box-shadow: 0 0 0 0.2rem var(--brand-focus);
 }
 
 .dataTables_wrapper .dataTables_filter input,
