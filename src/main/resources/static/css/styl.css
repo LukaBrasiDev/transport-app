@@ -155,7 +155,7 @@ background-color: var(--brand-green-deep);
         background: var(--table-hover);
     }
 
-  @media (min-width: 1200px) {
+  @media (min-width: 768px) {
     .table-responsive > .table-imports {
       width: 100%;
       table-layout: fixed;
