@@ -28,11 +28,21 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import static java.util.stream.Collectors.toList;
 import java.math.BigDecimal;
 
 @Service
 public class OrderService {
+
+    private static final String PRICE_AMOUNT_PATTERN = "(?:\\d{1,3}(?:[\\s\\u00A0]\\d{3})+|\\d+)(?:[,.]\\d{1,2})?";
+    private static final Pattern PRICE_RANGE_PATTERN = Pattern.compile(
+        "^\\s*(" + PRICE_AMOUNT_PATTERN + ")\\s*[-–]\\s*(" + PRICE_AMOUNT_PATTERN
+            + ")\\s*(?:max\\.?\\s*)?(?:€|EUR)?\\s*$", Pattern.CASE_INSENSITIVE);
+    private static final Pattern PRICE_SINGLE_PATTERN = Pattern.compile(
+        "^\\s*(?:max\\.?\\s*)?(" + PRICE_AMOUNT_PATTERN
+            + ")(?:\\s*max\\.?)?\\s*(?:€|EUR)?\\s*$", Pattern.CASE_INSENSITIVE);
 
     final OrderRepository orderRepository;
     final UserRepository userRepository;
@@ -75,12 +85,50 @@ public class OrderService {
         order.setPrice(basePrice.add(fuelSurcharge).add(seasonalSurcharge));
     }
 
+    private ActionResponse validateFreighterPrice(OrderForm orderForm) {
+        BigDecimal freighterPrice = orderForm.getFreighterPrice();
+        if (freighterPrice == null) {
+            return null;
+        }
+
+        BigDecimal expectedPrice = parseExpectedPrice(orderForm.getPriceExpected());
+        if (expectedPrice == null) {
+            return ActionResponse.PRICE_EXPECTED_INVALID;
+        }
+
+        return freighterPrice.compareTo(expectedPrice) > 0
+                ? ActionResponse.FREIGHTER_PRICE_TOO_HIGH
+                : null;
+    }
+
+    private BigDecimal parseExpectedPrice(String value) {
+        if (value == null) {
+            return null;
+        }
+
+        Matcher rangeMatcher = PRICE_RANGE_PATTERN.matcher(value);
+        if (rangeMatcher.matches()) {
+            BigDecimal firstAmount = parsePriceAmount(rangeMatcher.group(1));
+            BigDecimal secondAmount = parsePriceAmount(rangeMatcher.group(2));
+            return firstAmount.min(secondAmount);
+        }
+
+        Matcher singleMatcher = PRICE_SINGLE_PATTERN.matcher(value);
+        return singleMatcher.matches() ? parsePriceAmount(singleMatcher.group(1)) : null;
+    }
+
+    private BigDecimal parsePriceAmount(String value) {
+        return new BigDecimal(value.replaceAll("[\\s\\u00A0]", "").replace(',', '.'));
+    }
+
 
     public enum ActionResponse {
         SUCCESS,
         ERROR,
         DUPLICAT,
         EDIT,
+        PRICE_EXPECTED_INVALID,
+        FREIGHTER_PRICE_TOO_HIGH,
         NOFACTORY,
         ZAKAZOK,
         ZAKAZNOK,
@@ -382,6 +430,10 @@ public class OrderService {
     }
     @Transactional
     public ActionResponse saveOrder(OrderForm orderForm, String loggedUser) throws UnknownHostException {
+        ActionResponse priceValidation = validateFreighterPrice(orderForm);
+        if (priceValidation != null) {
+            return priceValidation;
+        }
 
         Order orderNew = new Order();
         String orderNb = orderForm.getOrderNumber()
@@ -449,6 +501,10 @@ public class OrderService {
 
     @Transactional
     public ActionResponse saveOrderImport(OrderForm orderForm, String loggedUser) throws UnknownHostException {
+        ActionResponse priceValidation = validateFreighterPrice(orderForm);
+        if (priceValidation != null) {
+            return priceValidation;
+        }
 
         Order orderNew = new Order();
         String orderNb = orderForm.getOrderNumber()
@@ -580,6 +636,10 @@ public class OrderService {
     }
     @Transactional
     public ActionResponse updateOrder(Long id, OrderForm orderForm, String loggedUser) throws UnknownHostException {
+        ActionResponse priceValidation = validateFreighterPrice(orderForm);
+        if (priceValidation != null) {
+            return priceValidation;
+        }
 
         Optional<Order> optionalOrder = orderRepository.findById(id);
         String namePrzewoznika = orderForm.getFreighter() == null ? "" : orderForm.getFreighter().trim();

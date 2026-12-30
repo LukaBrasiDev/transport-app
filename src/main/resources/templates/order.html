@@ -14,6 +14,10 @@
       th:class="${'alert alert-danger'}"></span>
             <span th:case="*{info.DUPLICAT}" th:text="#{Order.info.duplicat}" th:class="${'alert alert-danger'}"></span>
             <span th:case="*{info.NOFACTORY}" th:text="#{Order.info.nofactory}" th:class="${'alert alert-danger'}"></span>
+            <span th:case="*{info.PRICE_EXPECTED_INVALID}" th:text="#{Order.info.price.expected.invalid}"
+                th:class="${'alert alert-danger'}"></span>
+            <span th:case="*{info.FREIGHTER_PRICE_TOO_HIGH}" th:text="#{Order.info.freighter.price.too.high}"
+                th:class="${'alert alert-danger'}"></span>
             <span th:case="*{info.SUCCESS}" th:text="#{Order.info.success}"
                   th:class="${'alert alert-success'}"></span>
         </th:block>
