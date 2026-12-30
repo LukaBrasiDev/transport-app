@@ -100,9 +100,9 @@ tableDate = value
     txtButton.addEventListener('click', function (event) {
         event.stopImmediatePropagation();
         var exportData = ordersTableExport.getExportData()[ordersTable.getAttribute(ordersTableExport.tableKey)].txt;
-        var lines = Array.from(ordersTable.querySelectorAll('thead > tr, tbody > tr, tfoot > tr')).map(function (row) {
+        var lines = Array.from(ordersTable.querySelectorAll('tbody > tr')).map(function (row) {
             if (row.classList.contains('weekday-heading')) {
-                return row.textContent.trim();
+            return row.textContent.trim() + ordersTableExport.rowDel;
             }
             return Array.from(row.querySelectorAll('th, td')).filter(function (cell, index) {
                 return ordersTableExport.settings.ignoreCols.indexOf(index) === -1;
@@ -110,7 +110,8 @@ tableDate = value
                 return ordersTableExport.settings.formatValue(cell.textContent);
             }).join(ordersTableExport.formatConfig.txt.separator);
         });
-        ordersTableExport.export2file(lines.join(ordersTableExport.rowDel), exportData.mimeType,
+        var text = lines.length ? lines.join(ordersTableExport.rowDel) + ordersTableExport.rowDel : '';
+        ordersTableExport.export2file(text, exportData.mimeType,
                 exportData.filename, exportData.fileExtension, exportData.merges, exportData.RTL, exportData.sheetname);
     }, true);
 </script>
