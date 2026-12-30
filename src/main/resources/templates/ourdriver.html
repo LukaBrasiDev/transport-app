@@ -10,6 +10,7 @@
         <td>Lp.</td>
         <td>IMIĘ</td>
         <td>NAZWISKO</td>
+        <td>INFO</td>
         <td>CIĄGNIK</td>
         <td>NACZEPA</td>
         <td class="nic">SPEDYTOR</td>
@@ -20,6 +21,7 @@
         <td><span th:text="${iterStat.index}+1"></span></td>
         <td><span th:text="${d.driverName}"></span></td>
         <td><span th:text="${d.driverSurname}"></span></td>
+        <td><span th:text="${d.info}"></span></td>
         <td><span th:text="${d.driverCar}"></span></td>
         <td><span th:text="${d.driverSemitrailer}"></span></td>
         <td class="nic"><span th:if="${d.user!=null}" th:text="${d.user.userName}"></span></td>

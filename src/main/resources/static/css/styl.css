@@ -170,7 +170,6 @@ background-color: var(--brand-green-deep);
     font-weight: 600;
     text-decoration: underline;
     text-decoration-style: dotted;
-    white-space: nowrap;
   }
 
   .driver-name-link:hover,
