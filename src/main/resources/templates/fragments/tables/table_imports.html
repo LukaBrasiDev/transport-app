@@ -85,18 +85,22 @@
            <span th:if="${one.exportEnd!=null}"
                  th:text="${one.exportEnd}"></span>
             </td>
-                        <td class="nic" th:text="${#numbers.formatDecimal(one.basePrice,0,0,'COMMA')}"></td>
-                        <td class="nic" th:text="${#numbers.formatDecimal(one.fuelSurcharge,0,0,'COMMA')}"></td>
-                        <td class="nic" th:text="${#numbers.formatDecimal(one.seasonalSurcharge,0,0,'COMMA')}"></td>
+                    <td class="nic"><span th:if="${one.basePrice!=null}"
+                        th:text="${#numbers.formatDecimal(one.basePrice,0,0,'COMMA')} + ' €'"></span></td>
+                    <td class="nic"><span th:if="${one.fuelSurcharge!=null}"
+                        th:text="${#numbers.formatDecimal(one.fuelSurcharge,0,0,'COMMA')} + ' €'"></span></td>
+                    <td class="nic"><span th:if="${one.seasonalSurcharge!=null}"
+                        th:text="${#numbers.formatDecimal(one.seasonalSurcharge,0,0,'COMMA')} + ' €'"></span></td>
             <td class="nic" th:with="exportRate=${(one.basePrice?:0) + (one.fuelSurcharge?:0) + (one.seasonalSurcharge?:0)}">
                 <span th:if="${one.kilometers != null and one.kilometers > 0}"
                       th:text="${#numbers.formatDecimal(exportRate / one.kilometers,1,2,'COMMA')} + ' €/km'"></span>
             </td>
             <td>
-                <span th:if="${one.cabotage!=null}"
-                      th:text="${#numbers.formatDecimal(one.cabotage,0,0,'COMMA')}"></span>
+                    <span th:if="${one.cabotage!=null}"
+                        th:text="${#numbers.formatDecimal(one.cabotage,0,0,'COMMA')} + ' €'"></span>
             </td>
-            <td th:text="${one.cabotageKilometers}"></td>
+                <td><span th:if="${one.cabotageKilometers!=null}"
+                        th:text="${one.cabotageKilometers} + ' km'"></span></td>
             <td>
                 <span th:if="${one.cabotage!=null and one.cabotageKilometers!=null and one.cabotageKilometers > 0}"
                       th:text="${#numbers.formatDecimal(one.cabotage / one.cabotageKilometers,1,2,'COMMA')} + ' €/km'"></span>
@@ -109,14 +113,14 @@
             <span th:if="${one.cityCodesImp!=null}"
                   th:text="${one.cityCodesImp}"></span>
             </td>
-            <td class="import">
+              <td>
                 <span th:if="${one.kilometersImp!=null}" th:text="${one.kilometersImp} + ' km'"></span>
             </td>
             <td class="nic">
            <span th:if="${one.priceImp!=null}"
-                 th:text="${#numbers.formatDecimal(one.priceImp,0,0,'COMMA')}"></span>
+                  th:text="${#numbers.formatDecimal(one.priceImp,0,0,'COMMA')} + ' €'"></span>
             </td>
-            <td class="import">
+              <td>
                 <span th:if="${one.priceImp!=null and one.kilometersImp!=null and one.kilometersImp > 0}"
                     th:text="${#numbers.formatDecimal(one.priceImp / one.kilometersImp,1,2,'COMMA')} + ' €/km'"></span>
             </td>
