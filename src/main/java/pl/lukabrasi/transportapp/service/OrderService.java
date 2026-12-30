@@ -558,6 +558,16 @@ public class OrderService {
     public ActionResponse updateOrder(Long id, OrderForm orderForm, String loggedUser) throws UnknownHostException {
 
         Optional<Order> optionalOrder = orderRepository.findById(id);
+        String namePrzewoznika = orderForm.getFreighter() == null ? "" : orderForm.getFreighter().trim();
+        String normalizedFreighterName = namePrzewoznika.toUpperCase(Locale.ROOT).replaceAll("\\s+", "");
+        boolean companyFreighter = normalizedFreighterName.equals("MTW")
+                || normalizedFreighterName.startsWith("AGROTRUCK");
+
+        if (!companyFreighter && ((namePrzewoznika.isEmpty() && orderForm.getUser() != null
+                && !"STORNO".equals(orderForm.getUser().getUserName()))
+                || (!namePrzewoznika.isEmpty() && orderForm.getUser() == null))) {
+            return ActionResponse.ERROR;
+        }
 
         optionalOrder.get().setOrderNumber(orderForm.getOrderNumber());
 
@@ -611,35 +621,29 @@ public class OrderService {
         optionalOrder.get().setFreighterPrice(orderForm.getFreighterPrice());
 
 
-        if ((orderForm.getFreighter().isEmpty() && orderForm.getUser() != null && !orderForm.getUser().getUserName().equals("STORNO")) || (!orderForm.getFreighter().isEmpty() && orderForm.getUser() == null)) {
-            return ActionResponse.ERROR;
-        }
-
         //tak bylo:  optionalOrder.get().setFreighter(orderForm.getFreighter());
 
 
         //sprawdzam czytaki przewoznik istnieje w bazie danych
-        String namePrzewoznika = orderForm.getFreighter();
-        Optional<Freighter> freighterOptional = freighterRepository.findFreighterByFreighterName(orderForm.getFreighter());
+        Optional<Freighter> freighterOptional = freighterRepository.findFreighterByFreighterName(namePrzewoznika);
 
 
         //jezeli przewoznik nie istnieje w bazie to zapisuje go do bazy jako nowy
         if (!freighterOptional.isPresent()) {
             //  contactOptional.get().getTags().add(tagRepository.save(new Tag(t)));
             Freighter freighterNew = new Freighter();
-            freighterNew.setFreighterName(orderForm.getFreighter());
+            freighterNew.setFreighterName(namePrzewoznika);
             freighterRepository.save(freighterNew);
             optionalOrder.get().setFreighter(freighterNew);
             //jezeli tag istnieje w bazie to tylko dodaje go do kontaktu
         } else {
             // contactOptional.get().getTags().add(tagOptional.get());
-            optionalOrder.get().setFreighter(freighterRepository.findByFreighterName(orderForm.getFreighter()));
+            optionalOrder.get().setFreighter(freighterRepository.findByFreighterName(namePrzewoznika));
         }
         optionalOrder.get().setDriver(orderForm.getDriver());
-        optionalOrder.get().setUser(orderForm.getUser());
+        optionalOrder.get().setUser(companyFreighter ? getOrCreateNaszeAutoUser() : orderForm.getUser());
         // Keep driver assignments for both carriers in the company fleet.
-        String normalizedFreighterName = namePrzewoznika.trim().toUpperCase(Locale.ROOT).replaceAll("\\s+", "");
-        if (!normalizedFreighterName.equals("MTW") && !normalizedFreighterName.startsWith("AGROTRUCK")) {
+        if (!companyFreighter) {
             optionalOrder.get().setDriver(null);
         }
 
@@ -658,6 +662,17 @@ public class OrderService {
         eventPublisher.publishEvent(new DatabaseChangeEvent("Tura nr " + orderForm.getOrderNumber() +" została zmieniona przez " + loggedUser));
         return ActionResponse.EDIT;
     }
+
+    private User getOrCreateNaszeAutoUser() {
+        return userRepository.findByUserName("Nasze Auto").orElseGet(() -> {
+            User user = new User();
+            user.setUserName("Nasze Auto");
+            user.setActive(false);
+            user.setRole("0");
+            return userRepository.save(user);
+        });
+    }
+
     @Transactional
     public ActionResponse updateOrderImport(Long id, OrderForm orderForm, String loggedUser) throws UnknownHostException {
 

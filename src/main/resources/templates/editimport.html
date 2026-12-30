@@ -27,7 +27,6 @@
         <td class="import" style="width: 9%">SKĄD</td>
         <td class="import" style="width: 9%">DOKĄD</td>
         <td class="import" style="width: 9%">STAWKA</td>
-        <td class="import" style="width: 9%">KTO ZNALAZŁ</td>
 <!--        <td class="import" style="width: 9%">DATA DOK.</td>-->
     </tr>
     </thead>
@@ -72,10 +71,6 @@
         <td>
             <span th:if="${order.priceImp!=null}"
                   th:text="${order.priceImp}+ ' €'"></span>
-        </td>
-        <td>
-           <span th:if="${order.userImp!=null}"
-                 th:text="${order.userImp}"></span>
         </td>
   <!--      <td>
             <span th:if="${order.docDateImp!=null}"
@@ -182,21 +177,6 @@
                 <div class="col-sm-2">
                           <input class="form-control field-import" id="inputEmail367789" name="priceImp" type="number" step="1"
                               th:value="${order.getPriceImp()}">
-                </div>
-            </div>
-            <div class="form-group row" th:if="${logged.role} == 2 OR ${logged.role} == 3 OR ${logged.role} == 21">
-                <label for="otherFieldDiv33" class="col-sm-2 col-form-label">KTO ZNALAZŁ</label>
-                <div class="col-sm-2" th:object="${users}">
-                        <select name="userImp" class="form-control field-import" id="otherFieldDiv33">
-                        <option value=" ">Wybierz osobę:</option>
-                        <option th:if="${order.userImp}!=null" th:value="${order.getUserImp()}"
-                                th:text="${order.getUserImp()}"
-                                th:selected="${order.getUserImp()}"></option>
-                        <option th:if="${order.userImp}!=null and ${d.active}" th:each="d : ${users}" th:value="${d.userName}"
-                                th:text="${d.userName}"></option>
-                        <option th:if="${order.userImp}==null and ${d.active}" th:each="d : ${users}" th:value="${d.userName}"
-                                th:text="${d.userName}"></option>
-                    </select>
                 </div>
             </div>
            <!-- <div class="form-group row" th:if="${logged.role} == 1 OR ${logged.role} == 3">

@@ -1,27 +1,26 @@
 <table th:fragment="tableimports" class="table table-sm table-bordered table-hover table-imports" id="export"
        xmlns:th="http://www.thymeleaf.org/">
     <colgroup>
-        <col style="width: 6.66%">
-        <col style="width: 11.43%">
-        <col style="width: 5.71%">
+        <col style="width: 7.27%">
+        <col style="width: 12.5%">
+        <col style="width: 6.25%">
         <col class="noScreen" style="width: 0">
         <col class="noScreen" style="width: 0">
-        <col style="width: 5.71%">
-        <col style="width: 5.71%">
-        <col style="width: 8.57%">
-        <col style="width: 8.57%">
-        <col style="width: 3.81%">
-        <col style="width: 3.81%">
-        <col style="width: 8.57%">
-        <col style="width: 8.57%">
-        <col style="width: 3.81%">
-        <col style="width: 5.71%">
-        <col style="width: 8.57%">
-        <col style="width: 4.79%">
+        <col style="width: 6.25%">
+        <col style="width: 6.25%">
+        <col style="width: 9.37%">
+        <col style="width: 9.37%">
+        <col style="width: 4.17%">
+        <col style="width: 4.17%">
+        <col style="width: 9.37%">
+        <col style="width: 9.37%">
+        <col style="width: 4.17%">
+        <col style="width: 6.25%">
+        <col style="width: 5.24%">
     </colgroup>
     <thead>
     <tr style="font-weight: bold">
-            <td id="nic1" colspan="10">EXPORT</td>
+            <td id="nic1" colspan="8">EXPORT</td>
         <td id="nic2" class="import" colspan="7">IMPORT</td>
     </tr>
     <tr style="font-weight: bold">
@@ -40,7 +39,6 @@
         <td class="import">DOKĄD</td>
         <td id="nic5" class="import">STAWKA IMP.</td>
         <td id="nic10" class="import">OBRÓT</td>
-        <td class="import">KTO ZNALAZŁ</td>
         <td id="nic9"></td>
     </tr>
     </thead>
@@ -95,7 +93,6 @@
             <td class="nic" th:with="price=${one.price}?:0,cabotage=${one.cabotage}?:0,priceImp=${one.priceImp}?:0">
                 <span
                         th:style="${price+cabotage+priceImp<3300} ? 'color:red' : ''" th:text="${#numbers.formatDecimal(price+cabotage+priceImp,0,0,'COMMA')} +' €'"></span></td>
-            <td  th:text="${one.userImp}"></td>
             <td class="nic">
                 <a th:if="${logged.role} == 2 OR ${logged.role} ==3 OR ${logged.role} ==1 OR ${logged.role} ==21"
                    class="btn btn-outline-primary btn-sm" th:href="@{/edycjaimport/{id}(id=${one.id})}"
@@ -120,7 +117,6 @@
             <td></td>
             <td class="nic"></td>
             <td class="nic"></td>
-            <td></td>
             <td class="nic"></td>
         </tr>
     </th:block>
