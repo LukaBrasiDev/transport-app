@@ -12,6 +12,8 @@ public interface OurDriverRepository extends JpaRepository<OurDriver, Long> {
     @Query(value = "select * from driver order by active desc, driver_surname asc", nativeQuery = true)
     List<OurDriver> findAllByOrderByDriverSurnameAscAndActiveDesc();
 
+        List<OurDriver> findByActiveTrueOrderByDriverSurnameAsc();
+
     boolean existsByDriverNameAndDriverSurname(String driverName, String driverSurname);
 
 

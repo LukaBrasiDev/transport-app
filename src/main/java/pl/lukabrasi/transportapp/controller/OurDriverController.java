@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import pl.lukabrasi.transportapp.auth.services.UserSession;
 import pl.lukabrasi.transportapp.form.OurDriverForm;
 import pl.lukabrasi.transportapp.service.OrderService;
@@ -28,7 +29,7 @@ public class OurDriverController {
         if (!userSession.isLogin()) {
             return "redirect:/";
         }
-        model.addAttribute("drivers", orderService.getOurDrivers());
+        model.addAttribute("drivers", orderService.getActiveOurDrivers());
         model.addAttribute("users", orderService.getUsers());
         model.addAttribute("logged", userSession.getUserEntity());
         return "ourdriver";
@@ -40,7 +41,7 @@ public class OurDriverController {
             return "redirect:/";
         }
         orderService.saveOurDriver(ourDriverForm);
-        model.addAttribute("drivers", orderService.getOurDrivers());
+        model.addAttribute("drivers", orderService.getActiveOurDrivers());
         model.addAttribute("users", orderService.getUsers());
         model.addAttribute("logged", userSession.getUserEntity());
         return "ourdriver";
@@ -72,12 +73,13 @@ public class OurDriverController {
     @PostMapping("/edycjakierowca/{id}")
     public String updateOurDriver(
             @PathVariable Long id,
-            @ModelAttribute OurDriverForm ourDriverForm) {
+            @ModelAttribute OurDriverForm ourDriverForm,
+            @RequestParam(value = "returnTo", required = false) String returnTo) {
         if (!userSession.isLogin()) {
             return "redirect:/";
         }
         orderService.updateOurDriver(id, ourDriverForm);
-        return "redirect:/kierowcy";
+        return "naszeauta".equals(returnTo) ? "redirect:/naszeauta/tydzien" : "redirect:/kierowcy";
     }
 
 

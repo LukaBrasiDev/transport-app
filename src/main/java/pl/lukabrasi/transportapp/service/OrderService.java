@@ -381,6 +381,10 @@ public class OrderService {
         return ourDriverRepository.findAllByOrderByDriverSurnameAscAndActiveDesc();
     }
 
+    public List<OurDriver> getActiveOurDrivers() {
+        return ourDriverRepository.findByActiveTrueOrderByDriverSurnameAsc();
+    }
+
     public List<Freighter> getFreighters() {
         return freighterRepository.findAll();
     }
